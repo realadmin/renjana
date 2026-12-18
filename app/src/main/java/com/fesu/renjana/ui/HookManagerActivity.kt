@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui
 
+import com.fesu.renjana.utils.L
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -66,10 +68,10 @@ class HookManagerActivity : ComponentActivity() {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Hook 管理") },
+                    title = { Text(L("Hook 管理", "Hook Manager")) },
                     actions = {
                         IconButton(onClick = { showAddScriptDialog = true }) {
-                            Icon(Icons.Default.Add, contentDescription = "添加脚本")
+                            Icon(Icons.Default.Add, contentDescription = L("添加脚本", "Add Script"))
                         }
                     }
                 )
@@ -93,7 +95,7 @@ class HookManagerActivity : ComponentActivity() {
                 ) {
                     Icon(
                         if (isGadgetActive) Icons.Default.Stop else Icons.Default.PlayArrow,
-                        contentDescription = if (isGadgetActive) "停止 Gadget" else "启动 Gadget",
+                        contentDescription = if (isGadgetActive) L("停止 Gadget", "Stop Gadget") else L("启动 Gadget", "Start Gadget"),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
@@ -132,7 +134,7 @@ class HookManagerActivity : ComponentActivity() {
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Text(
-                                text = if (isGadgetActive) "已启用" else "未启用",
+                                text = if (isGadgetActive) L("已启用", "Active") else L("未启用", "Inactive"),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
@@ -141,7 +143,7 @@ class HookManagerActivity : ComponentActivity() {
                 
                 // Scripts List
                 Text(
-                    text = "已注入脚本（${scripts.size}）",
+                    text = L("已注入脚本（${scripts.size}）", "Injected Scripts (${scripts.size})"),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
@@ -152,7 +154,7 @@ class HookManagerActivity : ComponentActivity() {
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "尚未注入脚本",
+                            text = L("尚未注入脚本", "No scripts injected"),
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -175,20 +177,20 @@ class HookManagerActivity : ComponentActivity() {
         if (showAddScriptDialog) {
             AlertDialog(
                 onDismissRequest = { showAddScriptDialog = false },
-                title = { Text("添加脚本") },
+                title = { Text(L("添加脚本", "Add Script")) },
                 text = {
                     Column {
                         OutlinedTextField(
                             value = scriptName,
                             onValueChange = { scriptName = it },
-                            label = { Text("脚本名称") },
+                            label = { Text(L("脚本名称", "Script Name")) },
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedTextField(
                             value = scriptContent,
                             onValueChange = { scriptContent = it },
-                            label = { Text("脚本内容") },
+                            label = { Text(L("脚本内容", "Script Content")) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(200.dp),
@@ -211,12 +213,12 @@ class HookManagerActivity : ComponentActivity() {
                             }
                         }
                     ) {
-                        Text("添加")
+                        Text(L("添加", "Add"))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showAddScriptDialog = false }) {
-                        Text("取消")
+                        Text(L("取消", "Cancel"))
                     }
                 }
             )
@@ -246,7 +248,7 @@ class HookManagerActivity : ComponentActivity() {
                         style = MaterialTheme.typography.titleSmall
                     )
                     Text(
-                        text = if (script.isActive) "已启用" else "未启用",
+                        text = if (script.isActive) L("已启用", "Active") else L("未启用", "Inactive"),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (script.isActive) 
                             MaterialTheme.colorScheme.primary 
@@ -258,7 +260,7 @@ class HookManagerActivity : ComponentActivity() {
                 IconButton(onClick = onRemove) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "移除脚本",
+                        contentDescription = L("移除脚本", "Remove Script"),
                         tint = MaterialTheme.colorScheme.error
                     )
                 }

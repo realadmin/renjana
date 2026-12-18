@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -108,7 +110,7 @@ fun HomeScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("实例", fontWeight = FontWeight.Bold) },
+                title = { Text(L("实例", "Instances"), fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = {
                         haptics.tick()
@@ -116,7 +118,7 @@ fun HomeScreen(
                     }) {
                         Icon(
                             if (viewMode == HomeViewMode.LIST) Icons.Filled.ViewModule else Icons.Filled.ViewList,
-                                contentDescription = if (viewMode == HomeViewMode.LIST) "切换到网格视图" else "切换到列表视图"
+                                contentDescription = if (viewMode == HomeViewMode.LIST) L("切换到网格视图", "Switch to grid view") else L("切换到列表视图", "Switch to list view")
                         )
                     }
                     if (instances.isNotEmpty()) {
@@ -126,7 +128,7 @@ fun HomeScreen(
                         }) {
                             Icon(
                                 Icons.Filled.Edit,
-                                contentDescription = "编辑实例",
+                                contentDescription = L("编辑实例", "Edit instances"),
                                 tint = if (editMode) MaterialTheme.colorScheme.primary
                                        else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -152,7 +154,7 @@ fun HomeScreen(
                 ) {
                     Icon(
                         Icons.Filled.Add,
-                        contentDescription = "添加实例",
+                        contentDescription = L("添加实例", "Add instance"),
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
                     )
@@ -206,7 +208,7 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Text(
-                                    "启用快速切换悬浮球，在运行中的应用之间快速跳转",
+                                    L("启用快速切换悬浮球，在运行中的应用之间快速跳转", "Enable the Quick Switch bubble to jump between running apps"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                     modifier = Modifier.weight(1f)
@@ -218,11 +220,11 @@ fun HomeScreen(
                                             android.net.Uri.parse("package:${context.packageName}")
                                         )
                                     )
-                                }) { Text("启用") }
+                                }) { Text(L("启用", "Enable")) }
                                 IconButton(onClick = { bubbleBannerDismissed = true }, modifier = Modifier.size(28.dp)) {
                                     Icon(
                                         Icons.Filled.Close,
-                                        contentDescription = "关闭",
+                                        contentDescription = L("关闭", "Dismiss"),
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.onSecondaryContainer
                                     )
@@ -340,12 +342,12 @@ fun HomeScreen(
 
     // Delete Instance Confirmation Dialog
     pendingStopId?.let { id ->
-        val name = instances.firstOrNull { it.id == id }?.appName ?: "此实例"
+        val name = instances.firstOrNull { it.id == id }?.appName ?: L("此实例", "this instance")
         val appCount = runningApps.count { it.instanceId == id }
         com.fesu.renjana.ui.components.ConfirmDialog(
-            title = "停止 $name？",
-            message = "此实例中所有正在运行的应用（$appCount 个）都将被关闭，未保存的状态将会丢失。",
-            confirmLabel = "停止",
+            title = L("停止 $name？", "Stop $name?"),
+            message = L("此实例中所有正在运行的应用（$appCount 个）都将被关闭，未保存的状态将会丢失。", "All running apps in this instance ($appCount) will be closed. Unsaved state is lost."),
+            confirmLabel = L("停止", "Stop"),
             onConfirm = {
                 viewModel.stopInstance(id)
                 pendingStopId = null
@@ -357,16 +359,16 @@ fun HomeScreen(
     pendingDeleteId?.let { id ->
         AlertDialog(
             onDismissRequest = { pendingDeleteId = null },
-            title = { Text("删除实例") },
-            text = { Text("这将永久删除该实例及其所有数据，是否继续？") },
+            title = { Text(L("删除实例", "Delete Instance")) },
+            text = { Text(L("这将永久删除该实例及其所有数据，是否继续？", "This will permanently delete the instance and all its data. Continue?")) },
             confirmButton = {
                 TextButton(
                     onClick = { viewModel.deleteInstance(id); pendingDeleteId = null },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) { Text("删除") }
+                ) { Text(L("删除", "Delete")) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeleteId = null }) { Text("取消") }
+                TextButton(onClick = { pendingDeleteId = null }) { Text(L("取消", "Cancel")) }
             }
         )
     }
@@ -386,11 +388,11 @@ private fun CreateContainerDialog(
             containerName = ""
             nameError = null
         },
-        title = { Text("新建实例", fontWeight = FontWeight.Bold) },
+        title = { Text(L("新建实例", "New Instance"), fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Text(
-                    "每个实例的应用、存储和账号都是相互独立的。",
+                    L("每个实例的应用、存储和账号都是相互独立的。", "An instance keeps apps, storage, and accounts separate."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -401,8 +403,8 @@ private fun CreateContainerDialog(
                         containerName = it
                         nameError = null
                     },
-                    label = { Text("实例名称") },
-                    placeholder = { Text("例如：工作、游戏、购物") },
+                    label = { Text(L("实例名称", "Instance name")) },
+                    placeholder = { Text(L("例如：工作、游戏、购物", "e.g. Work, Gaming, Shopping")) },
                     isError = nameError != null,
                     supportingText = nameError?.let { err -> { Text(err, color = MaterialTheme.colorScheme.error) } },
                     singleLine = true,
@@ -414,19 +416,19 @@ private fun CreateContainerDialog(
             Button(
                 onClick = {
                     if (containerName.isBlank()) {
-                        nameError = "名称不能为空"
+                        nameError = L("名称不能为空", "Name cannot be empty")
                     } else {
                         onCreate(containerName.trim())
                         containerName = ""
                     }
                 }
-            ) { Text("创建实例") }
+            ) { Text(L("创建实例", "Create Instance")) }
         },
         dismissButton = {
             TextButton(onClick = {
                 onDismiss()
                 containerName = ""
-            }) { Text("取消") }
+            }) { Text(L("取消", "Cancel")) }
         }
     )
 }
@@ -445,13 +447,13 @@ private fun EmptyStateHome(onNavigateToApps: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = "暂无实例",
+            text = L("暂无实例", "No instances yet"),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "克隆你喜欢的应用，同时运行多个账号",
+            text = L("克隆你喜欢的应用，同时运行多个账号", "Clone your favorite apps and run multiple accounts"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -463,7 +465,7 @@ private fun EmptyStateHome(onNavigateToApps: () -> Unit) {
         ) {
             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("浏览可克隆的应用")
+            Text(L("浏览可克隆的应用", "Browse Apps to Clone"))
         }
     }
 }
@@ -482,7 +484,7 @@ private fun InstanceListCard(
     onStop: () -> Unit,
     onDelete: () -> Unit
 ) {
-    val dateFormat = remember { SimpleDateFormat("yyyy年M月d日", Locale.getDefault()) }
+    val dateFormat = remember(com.fesu.renjana.utils.I18n.revision.value) { SimpleDateFormat(L("yyyy年M月d日", "dd MMM yyyy"), Locale.getDefault()) }
     val scale by animateFloatAsState(if (editMode) 0.97f else 1f, label = "cardScale")
     val instanceApps by viewModel.getAppsForInstance(instance.id).collectAsState(initial = emptyList())
 
@@ -517,7 +519,7 @@ private fun InstanceListCard(
                             ) {
                                 Icon(
                                     Icons.Filled.Add,
-                                    contentDescription = "添加应用",
+                                    contentDescription = L("添加应用", "Add app"),
                                     modifier = Modifier.size(20.dp),
                                     tint = MaterialTheme.colorScheme.outline
                                 )
@@ -588,7 +590,7 @@ private fun InstanceListCard(
                         }
                     }
                     Text(
-                        text = if (instanceApps.isEmpty()) "尚未添加应用"
+                        text = if (instanceApps.isEmpty()) L("尚未添加应用", "No apps added")
                                else instanceApps.joinToString(", ", limit = 2) { it.appName },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -607,7 +609,7 @@ private fun InstanceListCard(
                         IconButton(onClick = onOpen, modifier = Modifier.size(36.dp)) {
                             Icon(
                                 Icons.Filled.OpenInNew,
-                                contentDescription = "打开实例",
+                                contentDescription = L("打开实例", "Open instance"),
                                 modifier = Modifier.size(20.dp),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -615,7 +617,7 @@ private fun InstanceListCard(
                         IconButton(onClick = onStop, modifier = Modifier.size(36.dp)) {
                             Icon(
                                 Icons.Filled.Stop,
-                                contentDescription = "停止实例",
+                                contentDescription = L("停止实例", "Stop instance"),
                                 modifier = Modifier.size(22.dp),
                                 tint = MaterialTheme.colorScheme.error
                             )
@@ -624,7 +626,7 @@ private fun InstanceListCard(
                         IconButton(onClick = onLaunch, modifier = Modifier.size(36.dp)) {
                             Icon(
                                 Icons.Filled.PlayArrow,
-                                contentDescription = "启动实例",
+                                contentDescription = L("启动实例", "Launch instance"),
                                 modifier = Modifier.size(22.dp),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -645,7 +647,7 @@ private fun InstanceListCard(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Filled.Close,
-                            contentDescription = "删除实例",
+                            contentDescription = L("删除实例", "Delete instance"),
                             tint = MaterialTheme.colorScheme.onError,
                             modifier = Modifier.size(16.dp)
                         )
@@ -726,7 +728,7 @@ private fun InstanceGridCard(
                         ) {
                             Icon(Icons.Filled.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("停止", fontSize = 11.sp)
+                            Text(L("停止", "Stop"), fontSize = 11.sp)
                         }
                     } else {
                         FilledTonalButton(
@@ -737,7 +739,7 @@ private fun InstanceGridCard(
                         ) {
                             Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("启动", fontSize = 11.sp)
+                            Text(L("启动", "Play"), fontSize = 11.sp)
                         }
                     }
                 }
@@ -755,7 +757,7 @@ private fun InstanceGridCard(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Filled.Close,
-                            contentDescription = "删除实例",
+                            contentDescription = L("删除实例", "Delete instance"),
                             tint = MaterialTheme.colorScheme.onError,
                             modifier = Modifier.size(16.dp)
                         )

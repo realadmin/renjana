@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.WindowInsets
@@ -35,10 +37,10 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("账号", fontWeight = FontWeight.Bold) },
+                title = { Text(L("账号", "Accounts"), fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { /* add account */ }) {
-                        Icon(Icons.Filled.Add, contentDescription = "添加账号")
+                        Icon(Icons.Filled.Add, contentDescription = L("添加账号", "Add account"))
                     }
                 }
             )
@@ -92,13 +94,13 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "暂无账号",
+                    text = L("暂无账号", "No accounts yet"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "为实例关联的 Google 账号将显示在这里",
+                    text = L("为实例关联的 Google 账号将显示在这里", "Linked Google accounts for instances will appear here"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -112,7 +114,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
             ) {
                 items(accounts.size) { index ->
                     val account = accounts[index]
-                    val dateFormat = remember { SimpleDateFormat("yyyy年M月d日", Locale.getDefault()) }
+                    val dateFormat = remember(com.fesu.renjana.utils.I18n.revision.value) { SimpleDateFormat(L("yyyy年M月d日", "dd MMM yyyy"), Locale.getDefault()) }
                     StaggeredEntrance(index = index) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -134,7 +136,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             Icons.Filled.AccountCircle,
-                                            contentDescription = "账号",
+                                            contentDescription = L("账号", "Account"),
                                             modifier = Modifier.size(28.dp),
                                             tint = MaterialTheme.colorScheme.onPrimaryContainer
                                         )
@@ -157,7 +159,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "添加于 ${dateFormat.format(Date(account.createdAt))}",
+                                        text = L("添加于 ${dateFormat.format(Date(account.createdAt))}", "Added ${dateFormat.format(Date(account.createdAt))}"),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.outline
                                     )

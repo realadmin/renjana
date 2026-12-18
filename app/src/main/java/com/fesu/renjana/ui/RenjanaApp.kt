@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.padding
@@ -35,20 +37,20 @@ import com.fesu.renjana.ui.screens.*
 import kotlinx.coroutines.launch
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
-    object Home : Screen("home", "首页", Icons.Filled.Home)
-    object Apps : Screen("apps?instanceId={instanceId}", "应用", Icons.Filled.Apps) {
+    object Home : Screen("home", L("首页", "Home"), Icons.Filled.Home)
+    object Apps : Screen("apps?instanceId={instanceId}", L("应用", "Apps"), Icons.Filled.Apps) {
         const val BASE_ROUTE = "apps"
         fun createRoute(instanceId: String? = null): String =
             if (instanceId != null) "apps?instanceId=$instanceId" else "apps?instanceId="
     }
-    object Accounts : Screen("accounts", "账号", Icons.Filled.People)
-    object Settings : Screen("settings", "设置", Icons.Filled.Settings)
-    object InstanceDetail : Screen("instance_detail/{instanceId}", "实例详情", Icons.Filled.Apps) {
+    object Accounts : Screen("accounts", L("账号", "Accounts"), Icons.Filled.People)
+    object Settings : Screen("settings", L("设置", "Settings"), Icons.Filled.Settings)
+    object InstanceDetail : Screen("instance_detail/{instanceId}", L("实例详情", "Instance Detail"), Icons.Filled.Apps) {
         const val BASE_ROUTE = "instance_detail"
         fun createRoute(instanceId: String): String = "$BASE_ROUTE/$instanceId"
     }
-    object ErrorLogs : Screen("error_logs", "错误日志", Icons.Filled.Apps)
-    object Diagnostics : Screen("diagnostics/{instanceId}", "诊断", Icons.Filled.BugReport) {
+    object ErrorLogs : Screen("error_logs", L("错误日志", "Error Logs"), Icons.Filled.Apps)
+    object Diagnostics : Screen("diagnostics/{instanceId}", L("诊断", "Diagnostics"), Icons.Filled.BugReport) {
         const val BASE_ROUTE = "diagnostics"
         fun createRoute(instanceId: String) = "$BASE_ROUTE/$instanceId"
     }
@@ -150,11 +152,11 @@ fun RenjanaApp(
                 if (showDuplicateDialog) {
                     AlertDialog(
                         onDismissRequest = { showDuplicateDialog = false },
-                        title = { Text("应用已克隆") },
-                        text = { Text("此应用已克隆。如需再次克隆，请创建新实例。") },
+                        title = { Text(L("应用已克隆", "App Sudah Di-clone")) },
+                        text = { Text(L("此应用已克隆。如需再次克隆，请创建新实例。", "App ini sudah di-clone. Untuk clone lagi, buat instance baru.")) },
                         confirmButton = {
                             TextButton(onClick = { showDuplicateDialog = false }) {
-                                Text("确定")
+                                Text(L("确定", "OK"))
                             }
                         }
                     )
@@ -196,7 +198,7 @@ fun RenjanaApp(
                                     onFailure = { e ->
                                         android.widget.Toast.makeText(
                                             navController.context,
-                                            e.message ?: "添加应用失败",
+                                            e.message ?: L("添加应用失败", "Failed to add app"),
                                             android.widget.Toast.LENGTH_SHORT
                                         ).show()
                                     }

@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.viewmodels
 
+import com.fesu.renjana.utils.L
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fesu.renjana.RenjanaApplication
@@ -59,7 +61,7 @@ class HomeViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load instances: ${e.message}")
-                _error.value = e.message ?: "加载实例失败"
+                _error.value = e.message ?: L("加载实例失败", "Failed to load instances")
                 _isLoading.value = false
             }
         }
@@ -72,7 +74,7 @@ class HomeViewModel : ViewModel() {
                 instanceManager.deleteInstance(instanceId)
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to delete instance: ${e.message}")
-                _error.value = e.message ?: "删除实例失败"
+                _error.value = e.message ?: L("删除实例失败", "Failed to delete instance")
             }
         }
     }
@@ -86,7 +88,7 @@ class HomeViewModel : ViewModel() {
                     }
                     is LaunchResult.FallbackNoIsolation -> {
                         RenjanaLog.w(TAG, "Instance launched without isolation: ${result.reason}")
-                        _error.value = "⚠️ 正在无隔离运行：${result.reason}"
+                        _error.value = L("⚠️ 正在无隔离运行：${result.reason}", "⚠️ Running without isolation: ${result.reason}")
                     }
                     is LaunchResult.Failure -> {
                         RenjanaLog.e(TAG, "Instance launch failed: ${result.message}")
@@ -95,7 +97,7 @@ class HomeViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to launch instance: ${e.message}")
-                _error.value = e.message ?: "启动实例失败"
+                _error.value = e.message ?: L("启动实例失败", "Failed to launch instance")
             }
         }
     }
@@ -108,7 +110,7 @@ class HomeViewModel : ViewModel() {
                     instanceId = instanceId
                 )
             } catch (e: Exception) {
-                _error.value = "停止实例失败：${e.message}"
+                _error.value = L("停止实例失败：${e.message}", "Failed to stop instance: ${e.message}")
             }
         }
     }
@@ -141,13 +143,13 @@ class HomeViewModel : ViewModel() {
                     RenjanaLog.i(TAG, "Container created: ${instance.id}")
                     _createdInstanceId.value = instance.id
                 } else {
-                    val msg = result.exceptionOrNull()?.message ?: "创建容器失败"
+                    val msg = result.exceptionOrNull()?.message ?: L("创建容器失败", "Failed to create container")
                     RenjanaLog.e(TAG, "Container creation failed: $msg")
                     _error.value = msg
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to create container: ${e.message}")
-                _error.value = e.message ?: "创建容器失败"
+                _error.value = e.message ?: L("创建容器失败", "Failed to create container")
             }
         }
     }

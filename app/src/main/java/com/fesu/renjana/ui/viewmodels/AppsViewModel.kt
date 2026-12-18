@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.viewmodels
 
+import com.fesu.renjana.utils.L
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fesu.renjana.RenjanaApplication
@@ -40,7 +42,7 @@ class AppsViewModel : ViewModel() {
                 RenjanaLog.d(TAG, "Loaded ${result.size} apps")
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load apps: ${e.message}")
-                _error.value = e.message ?: "未知错误"
+                _error.value = e.message ?: L("未知错误", "Unknown error")
             } finally {
                 _isLoading.value = false
             }

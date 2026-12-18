@@ -1,12 +1,12 @@
 <div align="center">
 
-# 🫙 Renjana 汉化版
+# 🫙 Renjana 双语版（English / 简体中文）
 
 **现代化 Android 多应用虚拟容器，真沙箱隔离与防检测**
 
 [![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Version](https://img.shields.io/badge/Release-v0.2.0--zh4-007ACC?style=for-the-badge&logo=github)](https://github.com/realadmin/renjana/releases)
+[![Version](https://img.shields.io/badge/Release-v0.2.0--zh5-007ACC?style=for-the-badge&logo=github)](https://github.com/realadmin/renjana/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-success?style=for-the-badge)](LICENSE)
 
 <p align="center">
@@ -18,19 +18,19 @@
 ---
 
 > [!NOTE]
-> **English note for upstream:** This is a Simplified Chinese localization fork of [josskixg/renjana](https://github.com/josskixg/renjana) v0.2.0. The three guest-launch bug fixes (activity-alias resolution, `perform*` lifecycle, WebView `ApkInfo` crash) are submitted upstream separately in [PR #5](https://github.com/josskixg/renjana/pull/5) with the original English UI — that branch is the one to test/review. The APKs in this fork's releases have a Chinese UI; layout and icons are unchanged, so they can still be used to verify guest launching (e.g. AppShare) if needed.
+> **English note for upstream:** This is a bilingual (English / Simplified Chinese) fork of [josskixg/renjana](https://github.com/josskixg/renjana) v0.2.0. The UI language follows the system by default (Chinese system → Chinese UI, otherwise English) and can be switched in Settings → Language (Follow system / English / 简体中文), so you can install this fork's release APKs directly for testing. The three guest-launch bug fixes (activity-alias resolution, `perform*` lifecycle, WebView `ApkInfo` crash) are also submitted upstream separately in [PR #5](https://github.com/josskixg/renjana/pull/5) with fixes only.
 
 > [!IMPORTANT]
-> 本仓库是 [josskixg/renjana](https://github.com/josskixg/renjana) 的汉化 Fork，基于上游 v0.2.0（`14302a5`），遵循 Apache License 2.0。改动包括：界面完整简体中文汉化（约 475 处可见文字）、README 与教程汉化，以及三个客体启动 bug 的修复（见下）。原项目版权与许可证保持不变，改动说明见 [`NOTICE`](NOTICE)。
+> 本仓库是 [josskixg/renjana](https://github.com/josskixg/renjana) 的双语 Fork，基于上游 v0.2.0（`14302a5`），遵循 Apache License 2.0。改动包括：界面双语可选（约 475 处可见文字，默认跟随系统，设置 → 语言可切 English / 简体中文）、README 与教程汉化，以及三个客体启动 bug 的修复（见下）。原项目版权与许可证保持不变，改动说明见 [`NOTICE`](NOTICE)。
 
-## 📥 下载汉化版 APK
+## 📥 下载双语版 APK
 
-到 [Releases](https://github.com/realadmin/renjana/releases) 下载最新汉化版：
+到 [Releases](https://github.com/realadmin/renjana/releases) 下载最新双语版（默认跟随系统语言，设置里可切换）：
 
-- `renjana-0.2.0-zh4-arm64-v8a.apk`：64 位 ARM 设备（绝大多数手机）装这个。
-- `renjana-0.2.0-zh4-universal.apk`：不确定架构时装这个（含 arm64-v8a 与 armeabi-v7a）。
+- `renjana-0.2.0-zh5-arm64-v8a.apk`：64 位 ARM 设备（绝大多数手机）装这个。
+- `renjana-0.2.0-zh5-universal.apk`：不确定架构时装这个（含 arm64-v8a 与 armeabi-v7a）。
 
-要求 Android 10（API 29）以上。APK 使用 debug 证书签名：若手机已装其他签名的 Renjana，需先卸载再安装；汉化版各版同签名，可直接覆盖升级。
+要求 Android 10（API 29）以上。APK 使用 debug 证书签名：若手机已装其他签名的 Renjana，需先卸载再安装；各版为 debug 签名且证书可能不同，覆盖安装失败时请先卸载旧版（会清除容器数据）再安装。
 
 ## 🐛 本 Fork 修复的三个上游 bug
 
@@ -106,7 +106,7 @@ graph TD
 克隆仓库并确保环境已配置 Android SDK platform tools：
 
 ```bash
-# 克隆汉化版仓库
+# 克隆双语版仓库
 git clone https://github.com/realadmin/renjana.git
 cd renjana
 
@@ -121,7 +121,7 @@ cd renjana
 
 ## 🚀 快速上手
 
-1. **安装 APK**：在目标 Android 设备上安装汉化版 APK（见上方下载）。
+1. **安装 APK**：在目标 Android 设备上安装双语版 APK（见上方下载）。
 2. **授予权限**：启动 Renjana，授予所需的悬浮窗与存储权限。
 3. **添加账号**：（可选）在**账号**页关联 Google 账号，用于 GMS 虚拟化。
 4. **创建容器**：在首页点 **+**，选择要克隆的应用，配置伪装选项，点**创建**。
@@ -160,7 +160,7 @@ cd renjana
 
 ## 🤝 参与贡献
 
-欢迎贡献代码、报告 bug 与提出功能建议！提交 PR 前请先阅读[贡献指南](CONTRIBUTING.md)（上游原文）。汉化或修复相关问题也可以在本仓库提 issue。
+欢迎贡献代码、报告 bug 与提出功能建议！提交 PR 前请先阅读[贡献指南](CONTRIBUTING.md)（上游原文）。双语或修复相关问题也可以在本仓库提 issue。
 
 ---
 

@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.components
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,12 +33,12 @@ fun StatHeader(
     ) {
         StatCard(
             value = totalInstances.toString(),
-            label = "实例",
+            label = L("实例", "Instances"),
             modifier = Modifier.weight(1f)
         )
         StatCard(
             value = runningCount.toString(),
-            label = "运行中",
+            label = L("运行中", "Running"),
             modifier = Modifier.weight(1f),
             highlight = runningCount > 0
         )

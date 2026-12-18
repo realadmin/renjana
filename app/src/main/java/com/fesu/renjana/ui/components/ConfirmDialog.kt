@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.components
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +19,7 @@ fun ConfirmDialog(
     title: String,
     message: String,
     confirmLabel: String,
-    dismissLabel: String = "取消",
+    dismissLabel: String = L("取消", "Cancel"),
     destructive: Boolean = true,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
@@ -49,9 +51,9 @@ fun StopConfirmDialog(
     onDismiss: () -> Unit
 ) {
     ConfirmDialog(
-        title = "停止 $what？",
-        message = "$what 将被关闭，应用内未保存的状态将丢失。",
-        confirmLabel = "停止",
+        title = L("停止 $what？", "Stop $what?"),
+        message = L("$what 将被关闭，应用内未保存的状态将丢失。", "$what will be closed. Unsaved state inside the app is lost."),
+        confirmLabel = L("停止", "Stop"),
         onConfirm = onConfirm,
         onDismiss = onDismiss
     )

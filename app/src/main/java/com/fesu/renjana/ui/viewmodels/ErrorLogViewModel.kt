@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.viewmodels
 
+import com.fesu.renjana.utils.L
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fesu.renjana.RenjanaApplication
@@ -45,7 +47,7 @@ class ErrorLogViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load logs", e)
-                _message.value = "加载日志失败：${e.message}"
+                _message.value = L("加载日志失败：${e.message}", "Failed to load logs: ${e.message}")
             } finally {
                 _isLoading.value = false
             }
@@ -59,7 +61,7 @@ class ErrorLogViewModel : ViewModel() {
                     errorLogManager.readLog(fileName)
                 }
             } catch (e: Exception) {
-                _message.value = "读取日志失败：${e.message}"
+                _message.value = L("读取日志失败：${e.message}", "Failed to read log: ${e.message}")
             }
         }
     }
@@ -74,9 +76,9 @@ class ErrorLogViewModel : ViewModel() {
                 withContext(Dispatchers.IO) { errorLogManager.deleteLog(fileName) }
                 _selectedLogContent.value = null
                 loadLogs()
-                _message.value = "日志已删除"
+                _message.value = L("日志已删除", "Log deleted")
             } catch (e: Exception) {
-                _message.value = "删除失败：${e.message}"
+                _message.value = L("删除失败：${e.message}", "Failed to delete: ${e.message}")
             }
         }
     }
@@ -86,9 +88,9 @@ class ErrorLogViewModel : ViewModel() {
             try {
                 val count = withContext(Dispatchers.IO) { errorLogManager.clearAll() }
                 loadLogs()
-                _message.value = "已清除 $count 条日志"
+                _message.value = L("已清除 $count 条日志", "Cleared $count logs")
             } catch (e: Exception) {
-                _message.value = "清除失败：${e.message}"
+                _message.value = L("清除失败：${e.message}", "Failed to clear: ${e.message}")
             }
         }
     }
@@ -98,13 +100,13 @@ class ErrorLogViewModel : ViewModel() {
             try {
                 val file = withContext(Dispatchers.IO) { errorLogManager.saveLogcatSnapshot() }
                 if (file != null) {
-                    _message.value = "Logcat 快照已保存"
+                    _message.value = L("Logcat 快照已保存", "Logcat snapshot saved")
                     loadLogs()
                 } else {
-                    _message.value = "捕获 Logcat 失败"
+                    _message.value = L("捕获 Logcat 失败", "Failed to capture logcat")
                 }
             } catch (e: Exception) {
-                _message.value = "失败：${e.message}"
+                _message.value = L("失败：${e.message}", "Failed: ${e.message}")
             }
         }
     }

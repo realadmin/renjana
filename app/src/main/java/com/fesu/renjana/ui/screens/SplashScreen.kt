@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -193,7 +195,7 @@ fun SplashScreen(
 
             // Tagline
             Text(
-                text     = "虚拟容器引擎",
+                text     = L("虚拟容器引擎", "Virtual Container Engine"),
                 modifier = Modifier.alpha(tagAlpha.value),
                 style = TextStyle(
                     fontFamily    = BodyFont,

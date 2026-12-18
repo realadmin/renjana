@@ -68,6 +68,7 @@ class RenjanaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        com.fesu.renjana.utils.I18n.init(this)
         // Install crash handler FIRST — must catch any exception during init
         com.fesu.renjana.core.CrashHandler.install(this)
 

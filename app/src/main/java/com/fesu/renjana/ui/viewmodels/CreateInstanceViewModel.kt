@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.viewmodels
 
+import com.fesu.renjana.utils.L
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -151,14 +153,14 @@ class CreateInstanceViewModel(application: Application) : AndroidViewModel(appli
 
                         addAppResult.fold(
                             onSuccess = { _creationSuccess.value = true },
-                            onFailure = { e -> _error.value = e.message ?: "向实例添加应用失败" }
+                            onFailure = { e -> _error.value = e.message ?: L("向实例添加应用失败", "Failed to add app to instance") }
                         )
                     },
-                    onFailure = { e -> _error.value = e.message ?: "创建实例失败" }
+                    onFailure = { e -> _error.value = e.message ?: L("创建实例失败", "Failed to create instance") }
                 )
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Error creating instance: ${e.message}")
-                _error.value = e.message ?: "创建实例失败"
+                _error.value = e.message ?: L("创建实例失败", "Failed to create instance")
             } finally {
                 _isCreating.value = false
             }

@@ -3,6 +3,8 @@
 
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -64,10 +66,10 @@ fun CreateInstanceScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("创建实例") },
+                title = { Text(L("创建实例", "Create Instance")) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = L("返回", "Back"))
                     }
                 }
             )
@@ -105,7 +107,7 @@ fun CreateInstanceScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = appName.ifBlank { "未知应用" },
+                            text = appName.ifBlank { L("未知应用", "Unknown App") },
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -129,7 +131,7 @@ fun CreateInstanceScreen(
             }
 
             Text(
-                text = "配置",
+                text = L("配置", "Configuration"),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -141,29 +143,29 @@ fun CreateInstanceScreen(
             ) {
                 Column {
                     ConfigToggleRow(
-                        title = "Google 服务（GMS）",
-                        subtitle = "支持 Google 登录、Firebase 和 Play Billing",
+                        title = L("Google 服务（GMS）", "Google services (GMS)"),
+                        subtitle = L("支持 Google 登录、Firebase 和 Play Billing", "Support Google Sign-In, Firebase, and Play Billing"),
                         checked = enableGms,
                         onCheckedChange = { viewModel.updateEnableGms(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "伪装签名",
-                        subtitle = "隐藏原始 APK 签名",
+                        title = L("伪装签名", "Spoof Signature"),
+                        subtitle = L("隐藏原始 APK 签名", "Hide the original APK signature"),
                         checked = spoofSignature,
                         onCheckedChange = { viewModel.updateSpoofSignature(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "防检测",
-                        subtitle = "防止被目标应用检测到",
+                        title = L("防检测", "Anti-Detection"),
+                        subtitle = L("防止被目标应用检测到", "Prevent detection by target app"),
                         checked = enableAntiDetection,
                         onCheckedChange = { viewModel.updateEnableAntiDetection(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "设备指纹伪装",
-                        subtitle = "随机化设备身份标识",
+                        title = L("设备指纹伪装", "Device fingerprint spoofing"),
+                        subtitle = L("随机化设备身份标识", "Randomize device identity signals"),
                         checked = enableFingerprint,
                         onCheckedChange = { viewModel.updateEnableFingerprint(it) }
                     )
@@ -185,9 +187,9 @@ fun CreateInstanceScreen(
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("正在创建…")
+                    Text(L("正在创建…", "Creating…"))
                 } else {
-                    Text("创建实例")
+                    Text(L("创建实例", "Create Instance"))
                 }
             }
         }
@@ -245,7 +247,7 @@ fun CreateInstanceSheetContent(
     ) {
         // Sheet drag handle label
         Text(
-            text = "创建实例",
+            text = L("创建实例", "Create Instance"),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
@@ -273,7 +275,7 @@ fun CreateInstanceSheetContent(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column {
                     Text(
-                        text = appName.ifBlank { "未知应用" },
+                        text = appName.ifBlank { L("未知应用", "Unknown App") },
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -303,29 +305,29 @@ fun CreateInstanceSheetContent(
         ) {
             Column {
                 ConfigToggleRow(
-                    title = "Google 移动服务（GMS）",
-                    subtitle = "支持 Google 登录、Firebase 和 Play Billing",
+                    title = L("Google 移动服务（GMS）", "Google Mobile Services (GMS)"),
+                    subtitle = L("支持 Google 登录、Firebase 和 Play Billing", "Support Google Sign-In, Firebase, and Play Billing"),
                     checked = enableGms,
                     onCheckedChange = { viewModel.updateEnableGms(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "伪装签名",
-                    subtitle = "伪装应用签名以提高兼容性",
+                    title = L("伪装签名", "Spoof Signature"),
+                    subtitle = L("伪装应用签名以提高兼容性", "Spoof app signature for compatibility"),
                     checked = spoofSignature,
                     onCheckedChange = { viewModel.updateSpoofSignature(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "防检测",
-                    subtitle = "隐藏克隆应用，避免被检测",
+                    title = L("防检测", "Anti-Detection"),
+                    subtitle = L("隐藏克隆应用，避免被检测", "Hide cloned app from detection"),
                     checked = enableAntiDetection,
                     onCheckedChange = { viewModel.updateEnableAntiDetection(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "设备指纹伪装",
-                    subtitle = "随机化设备身份标识",
+                    title = L("设备指纹伪装", "Device Fingerprint Spoofing"),
+                    subtitle = L("随机化设备身份标识", "Randomize device identity signals"),
                     checked = enableFingerprint,
                     onCheckedChange = { viewModel.updateEnableFingerprint(it) }
                 )
@@ -345,7 +347,7 @@ fun CreateInstanceSheetContent(
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             } else {
-                Text("创建实例")
+                Text(L("创建实例", "Create Instance"))
             }
         }
 

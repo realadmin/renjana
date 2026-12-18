@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -42,10 +44,10 @@ fun CrashScreen(
     // Extract summary info from crash content
     val errorLine = crashContent.lines()
         .find { it.contains("Exception") || it.contains("Error") }
-        ?.trim() ?: "未知错误"
-    val deviceModel = extractField(crashContent, "Model:") ?: "未知设备"
-    val androidVersion = extractField(crashContent, "Android:") ?: "未知"
-    val appVersion = extractField(crashContent, "Version:") ?: "未知"
+        ?.trim() ?: L("未知错误", "Unknown error")
+    val deviceModel = extractField(crashContent, "Model:") ?: L("未知设备", "Unknown device")
+    val androidVersion = extractField(crashContent, "Android:") ?: L("未知", "Unknown")
+    val appVersion = extractField(crashContent, "Version:") ?: L("未知", "Unknown")
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -79,13 +81,13 @@ fun CrashScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Renjana 已崩溃",
+                text = L("Renjana 已崩溃", "Renjana Crashed"),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "发生了意外错误。您可以复制报告并分享给开发者。",
+                text = L("发生了意外错误。您可以复制报告并分享给开发者。", "An unexpected error occurred. You can copy the report and share it with the developer."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -109,7 +111,7 @@ fun CrashScreen(
                     )
                     Divider(modifier = Modifier.padding(vertical = 4.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("设备", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(L("设备", "Device"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(deviceModel, style = MaterialTheme.typography.labelSmall)
                     }
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -117,7 +119,7 @@ fun CrashScreen(
                         Text(androidVersion, style = MaterialTheme.typography.labelSmall)
                     }
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("应用版本", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(L("应用版本", "App Version"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(appVersion, style = MaterialTheme.typography.labelSmall)
                     }
                 }
@@ -141,7 +143,7 @@ fun CrashScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (stackTraceExpanded) "隐藏完整报告" else "显示完整报告",
+                        text = if (stackTraceExpanded) L("隐藏完整报告", "Hide full report") else L("显示完整报告", "Show full report"),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -193,7 +195,7 @@ fun CrashScreen(
                 ) {
                     Icon(Icons.Filled.ContentCopy, null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("复制")
+                    Text(L("复制", "Copy"))
                 }
                 OutlinedButton(
                     onClick = { shareLog(context, crashContent) },
@@ -202,7 +204,7 @@ fun CrashScreen(
                 ) {
                     Icon(Icons.Filled.Share, null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("报告")
+                    Text(L("报告", "Report"))
                 }
             }
 
@@ -215,7 +217,7 @@ fun CrashScreen(
             ) {
                 Icon(Icons.Filled.Refresh, null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("重启应用", fontWeight = FontWeight.SemiBold)
+                Text(L("重启应用", "Restart App"), fontWeight = FontWeight.SemiBold)
             }
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -226,7 +228,7 @@ fun CrashScreen(
             ) {
                 Icon(Icons.Filled.Close, null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("关闭")
+                Text(L("关闭", "Dismiss"))
             }
 
             Spacer(modifier = Modifier.height(40.dp))
@@ -236,7 +238,7 @@ fun CrashScreen(
 
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("Renjana 崩溃日志", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText(L("Renjana 崩溃日志", "Renjana Crash Log"), text))
 }
 
 private fun shareLog(context: Context, text: String) {
@@ -249,7 +251,7 @@ private fun shareLog(context: Context, text: String) {
         context = context,
         text = text,
         fileName = "renjana_crash_${model}_${android}",
-        subject = "Renjana 崩溃报告 - $model"
+        subject = L("Renjana 崩溃报告 - $model", "Renjana Crash Report - $model")
     )
 }
 

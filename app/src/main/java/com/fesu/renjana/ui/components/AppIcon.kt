@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.components
 
+import com.fesu.renjana.utils.L
+
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.util.Log
@@ -98,7 +100,7 @@ fun AppIcon(
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
-                contentDescription = "应用图标",
+                contentDescription = L("应用图标", "App icon"),
                 modifier = iconModifier
             )
         } else {

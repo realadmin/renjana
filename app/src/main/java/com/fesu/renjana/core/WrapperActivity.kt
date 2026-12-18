@@ -1,5 +1,7 @@
 package com.fesu.renjana.core
 
+import com.fesu.renjana.utils.L
+
 import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
@@ -201,7 +203,7 @@ class WrapperActivity : Activity() {
         } catch (e: Throwable) {
             RenjanaLog.e(TAG, "Failed to launch guest activity", e)
             e.printStackTrace()
-            Toast.makeText(this, "启动失败：${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, L("启动失败：${e.message}", "Failed to launch: ${e.message}"), Toast.LENGTH_LONG).show()
             finish()
         }
     }

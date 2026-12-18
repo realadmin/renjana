@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.components
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
@@ -84,7 +86,7 @@ fun RenjanaBottomBar(
                         .clickable(
                             interactionSource = interactionSource,
                             indication = LocalIndication.current,
-                            onClickLabel = "打开${item.label}",
+                            onClickLabel = L("打开${item.label}", "Open ${item.label}"),
                             onClick = { onItemClick(item) }
                         )
                         .padding(vertical = 8.dp),

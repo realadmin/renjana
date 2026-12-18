@@ -28,7 +28,7 @@ object ShareUtils {
         context: Context,
         text: String,
         fileName: String = "renjana_report",
-        subject: String = "Renjana 报告"
+        subject: String = L("Renjana 报告", "Renjana Report")
     ) {
         val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
         val file = File(context.cacheDir, "${fileName}_$timestamp.txt")
@@ -47,6 +47,6 @@ object ShareUtils {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-        context.startActivity(Intent.createChooser(intent, "分享报告"))
+        context.startActivity(Intent.createChooser(intent, L("分享报告", "Share Report")))
     }
 }

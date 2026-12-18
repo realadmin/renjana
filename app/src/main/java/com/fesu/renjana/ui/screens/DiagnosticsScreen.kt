@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.screens
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -46,10 +48,10 @@ fun DiagnosticsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("实例诊断", fontWeight = FontWeight.SemiBold) },
+                title = { Text(L("实例诊断", "Instance Diagnostics"), fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = L("返回", "Back"))
                     }
                 }
             )
@@ -80,47 +82,47 @@ fun DiagnosticsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // ── Section 1: Real Device ──────────────────────────────────────
-            DiagSectionCard(title = "真实设备") {
-                DiagRow("型号", real.model)
+            DiagSectionCard(title = L("真实设备", "Real Device")) {
+                DiagRow(L("型号", "Model"), real.model)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("品牌", real.brand)
+                DiagRow(L("品牌", "Brand"), real.brand)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("制造商", real.manufacturer)
+                DiagRow(L("制造商", "Manufacturer"), real.manufacturer)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("Android 版本", real.androidVersion)
+                DiagRow(L("Android 版本", "Android Version"), real.androidVersion)
                 Divider(modifier = Modifier.padding(start = 12.dp))
                 DiagRow("SDK", real.sdkInt.toString())
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("指纹", real.fingerprint, mono = true)
+                DiagRow(L("指纹", "Fingerprint"), real.fingerprint, mono = true)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("序列号", real.serial)
+                DiagRow(L("序列号", "Serial"), real.serial)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("屏幕 DPI", "${real.screenDpi} dpi")
+                DiagRow(L("屏幕 DPI", "Screen DPI"), "${real.screenDpi} dpi")
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("屏幕分辨率", "${real.screenWidthPx} × ${real.screenHeightPx} px")
+                DiagRow(L("屏幕分辨率", "Screen Resolution"), "${real.screenWidthPx} × ${real.screenHeightPx} px")
             }
 
             // ── Section 2: Spoofed Identity ────────────────────────────────
-            DiagSectionCard(title = "伪装身份") {
-                DiagRow("伪装型号", config.spoofModel ?: "（未设置，将使用真实值）")
+            DiagSectionCard(title = L("伪装身份", "Spoofed Identity")) {
+                DiagRow(L("伪装型号", "Spoof Model"), config.spoofModel ?: L("（未设置，将使用真实值）", "(not set — will use real)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("伪装品牌", config.spoofBrand ?: "（未设置）")
+                DiagRow(L("伪装品牌", "Spoof Brand"), config.spoofBrand ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("伪装制造商", config.spoofManufacturer ?: "（未设置）")
+                DiagRow(L("伪装制造商", "Spoof Manufacturer"), config.spoofManufacturer ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("伪装 Android 版本", config.spoofAndroidVersion ?: "（未设置）")
+                DiagRow(L("伪装 Android 版本", "Spoof Android Version"), config.spoofAndroidVersion ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("伪装 Android ID", config.spoofAndroidId ?: "（未设置）", mono = true)
+                DiagRow(L("伪装 Android ID", "Spoof Android ID"), config.spoofAndroidId ?: L("（未设置）", "(not set)"), mono = true)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("伪装序列号", config.spoofSerial ?: "（未设置）")
+                DiagRow(L("伪装序列号", "Spoof Serial"), config.spoofSerial ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("屏幕 DPI", config.screenDensityDpi?.toString() ?: "（未设置）")
+                DiagRow(L("屏幕 DPI", "Screen DPI"), config.screenDensityDpi?.toString() ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("画布哈希", config.canvasHash ?: "（未设置）", mono = true)
+                DiagRow(L("画布哈希", "Canvas Hash"), config.canvasHash ?: L("（未设置）", "(not set)"), mono = true)
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("电池（mAh）", config.batteryCapacityMah?.toString() ?: "（未设置）")
+                DiagRow(L("电池（mAh）", "Battery (mAh)"), config.batteryCapacityMah?.toString() ?: L("（未设置）", "(not set)"))
                 Divider(modifier = Modifier.padding(start = 12.dp))
-                DiagRow("WiFi MAC 前缀", config.wifiMacPrefix ?: "（未设置）")
+                DiagRow(L("WiFi MAC 前缀", "WiFi MAC Prefix"), config.wifiMacPrefix ?: L("（未设置）", "(not set)"))
             }
 
             // ── Section 3: Spoof Coverage ──────────────────────────────────
@@ -143,20 +145,20 @@ private data class CoverageField(val label: String, val spoofed: Boolean, val re
 @Composable
 private fun SpooFCoverageSection(config: InstanceConfig, real: RealDeviceInfo) {
     val fields = listOf(
-        CoverageField("型号",           config.spoofModel != null,           real.model,                 config.spoofModel),
-        CoverageField("品牌",           config.spoofBrand != null,           real.brand,                 config.spoofBrand),
-        CoverageField("制造商",    config.spoofManufacturer != null,    real.manufacturer,          config.spoofManufacturer),
-        CoverageField("Android 版本", config.spoofAndroidVersion != null,  real.androidVersion,        config.spoofAndroidVersion),
-        CoverageField("Android ID",      config.spoofAndroidId != null,       "已隐藏",                   config.spoofAndroidId),
-        CoverageField("序列号",          config.spoofSerial != null,          real.serial,                config.spoofSerial),
-        CoverageField("屏幕 DPI",      config.screenDensityDpi != null,     "${real.screenDpi} dpi",    config.screenDensityDpi?.toString()),
-        CoverageField("画布哈希",     config.canvasHash != null,           "未设置",                    config.canvasHash),
-        CoverageField("电池",         config.batteryCapacityMah != null,   "未知",                  config.batteryCapacityMah?.toString()),
-        CoverageField("WiFi MAC",        config.wifiMacPrefix != null,        "未知",                  config.wifiMacPrefix),
+        CoverageField(L("型号", "Model"),           config.spoofModel != null,           real.model,                 config.spoofModel),
+        CoverageField(L("品牌", "Brand"),           config.spoofBrand != null,           real.brand,                 config.spoofBrand),
+        CoverageField(L("制造商", "Manufacturer"),    config.spoofManufacturer != null,    real.manufacturer,          config.spoofManufacturer),
+        CoverageField(L("Android 版本", "Android Version"), config.spoofAndroidVersion != null,  real.androidVersion,        config.spoofAndroidVersion),
+        CoverageField("Android ID",      config.spoofAndroidId != null,       L("已隐藏", "hidden"),                   config.spoofAndroidId),
+        CoverageField(L("序列号", "Serial"),          config.spoofSerial != null,          real.serial,                config.spoofSerial),
+        CoverageField(L("屏幕 DPI", "Screen DPI"),      config.screenDensityDpi != null,     "${real.screenDpi} dpi",    config.screenDensityDpi?.toString()),
+        CoverageField(L("画布哈希", "Canvas Hash"),     config.canvasHash != null,           L("未设置", "unset"),                    config.canvasHash),
+        CoverageField(L("电池", "Battery"),         config.batteryCapacityMah != null,   L("未知", "unknown"),                  config.batteryCapacityMah?.toString()),
+        CoverageField("WiFi MAC",        config.wifiMacPrefix != null,        L("未知", "unknown"),                  config.wifiMacPrefix),
     )
     val spoofedCount = fields.count { it.spoofed }
 
-    DiagSectionCard(title = "伪装覆盖") {
+    DiagSectionCard(title = L("伪装覆盖", "Spoof Coverage")) {
         // Progress bar
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
@@ -165,7 +167,7 @@ private fun SpooFCoverageSection(config: InstanceConfig, real: RealDeviceInfo) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "$spoofedCount / ${fields.size} 个字段已伪装",
+                    text = L("$spoofedCount / ${fields.size} 个字段已伪装", "$spoofedCount / ${fields.size} fields spoofed"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -209,7 +211,7 @@ private fun CoverageRow(field: CoverageField) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = if (field.spoofed) field.spoofValue ?: "" else "使用真实值：${field.realValue}",
+                text = if (field.spoofed) field.spoofValue ?: "" else L("使用真实值：${field.realValue}", "Using real: ${field.realValue}"),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (field.spoofed) FontWeight.Medium else FontWeight.Normal,
                 color = if (field.spoofed)
@@ -230,7 +232,7 @@ private fun CanvasFingerprintSection(config: InstanceConfig) {
     val noise = config.canvasNoise ?: 0.5f
     val seed = (noise * 10000).toLong()
 
-    DiagSectionCard(title = "画布指纹模拟") {
+    DiagSectionCard(title = L("画布指纹模拟", "Canvas Fingerprint Simulation")) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -238,7 +240,7 @@ private fun CanvasFingerprintSection(config: InstanceConfig) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "模拟目标应用在此实例中观察到的画布指纹。",
+                text = L("模拟目标应用在此实例中观察到的画布指纹。", "Simulates the canvas fingerprint a target app would observe from this instance."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -325,7 +327,7 @@ private fun CanvasFingerprintSection(config: InstanceConfig) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "画布哈希：",
+                    text = L("画布哈希：", "Canvas Hash:"),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -337,7 +339,7 @@ private fun CanvasFingerprintSection(config: InstanceConfig) {
                 )
             }
             Text(
-                text = "噪声种子：$noise  •  ${if (config.canvasNoise != null) "自定义" else "默认"}",
+                text = L("噪声种子：$noise  •  ", "Noise seed: $noise  •  ") + if (config.canvasNoise != null) L("自定义", "Custom") else L("默认", "Default"),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

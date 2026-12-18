@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.viewmodels
 
+import com.fesu.renjana.utils.L
+
 import android.app.Application
 import android.os.Build
 import androidx.lifecycle.AndroidViewModel
@@ -54,9 +56,9 @@ class DiagnosticsViewModel(
     private fun buildRealDeviceInfo(application: Application): RealDeviceInfo {
         val serial = try {
             @Suppress("HardwareIds")
-            Build.SERIAL.takeIf { it.isNotBlank() && it != Build.UNKNOWN } ?: "未知"
+            Build.SERIAL.takeIf { it.isNotBlank() && it != Build.UNKNOWN } ?: L("未知", "unknown")
         } catch (e: SecurityException) {
-            "未知"
+            L("未知", "unknown")
         }
         val dm = application.resources.displayMetrics
         return RealDeviceInfo(
@@ -65,7 +67,7 @@ class DiagnosticsViewModel(
             manufacturer = Build.MANUFACTURER,
             androidVersion = Build.VERSION.RELEASE,
             sdkInt = Build.VERSION.SDK_INT,
-            fingerprint = try { Build.FINGERPRINT } catch (e: SecurityException) { "未知" },
+            fingerprint = try { Build.FINGERPRINT } catch (e: SecurityException) { L("未知", "unknown") },
             serial = serial,
             screenDpi = dm.densityDpi,
             screenWidthPx = dm.widthPixels,

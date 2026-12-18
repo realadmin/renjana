@@ -1,5 +1,7 @@
 package com.fesu.renjana.core
 
+import com.fesu.renjana.utils.L
+
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -28,7 +30,7 @@ class InstanceNotificationManager(private val context: Context) {
     companion object {
         private const val TAG = "InstanceNotifMgr"
         const val CHANNEL_ID = "renjana_instances"
-        const val CHANNEL_NAME = "运行中的实例"
+        val CHANNEL_NAME: String get() = L("运行中的实例", "Running Instances")
         const val GROUP_KEY = "com.fesu.renjana.INSTANCES"
         const val SUMMARY_NOTIF_ID = 9001
         const val ACTION_OPEN_INSTANCE = "com.fesu.renjana.OPEN_INSTANCE"
@@ -54,7 +56,7 @@ class InstanceNotificationManager(private val context: Context) {
             CHANNEL_NAME,
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "运行中容器实例的通知"
+            description = L("运行中容器实例的通知", "Notifications for running container instances")
             setShowBadge(false)
         }
         notificationManager.createNotificationChannel(channel)
@@ -88,7 +90,7 @@ class InstanceNotificationManager(private val context: Context) {
             channelName,
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "来自 Renjana 容器中运行的 ${instance.appName} 的通知"
+            description = L("来自 Renjana 容器中运行的 ${instance.appName} 的通知", "Notifications from ${instance.appName} running inside Renjana")
         }
         notificationManager.createNotificationChannel(channel)
         RenjanaLog.d(TAG, "Per-instance channel created: $channelId ($channelName)")
@@ -135,9 +137,9 @@ class InstanceNotificationManager(private val context: Context) {
         )
 
         val statusText = when (instance.state) {
-            InstanceState.RUNNING -> "运行中"
-            InstanceState.PAUSED -> "已在后台暂停"
-            else -> "活跃"
+            InstanceState.RUNNING -> L("运行中", "Running")
+            InstanceState.PAUSED -> L("已在后台暂停", "Paused in background")
+            else -> L("活跃", "Active")
         }
 
         val iconBitmap = getAppIconBitmap(instance.packageName)
@@ -146,7 +148,7 @@ class InstanceNotificationManager(private val context: Context) {
             .setSmallIcon(R.drawable.ic_stat_renjana)
             .setContentTitle(instance.appName)
             .setContentText(statusText)
-            .setSubText("Renjana 容器")
+            .setSubText(L("Renjana 容器", "Renjana Container"))
             .setContentIntent(openPending)
             .setGroup(GROUP_KEY)
             .setOngoing(instance.state.isAlive)
@@ -158,7 +160,7 @@ class InstanceNotificationManager(private val context: Context) {
             }
 
         if (instance.state.isAlive) {
-            builder.addAction(0, "停止", stopPending)
+            builder.addAction(0, L("停止", "Stop"), stopPending)
         }
 
         notificationManager.notify(notifId, builder.build())
@@ -183,8 +185,8 @@ class InstanceNotificationManager(private val context: Context) {
     private fun showSummaryNotification() {
         val summary = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_renjana)
-            .setContentTitle("Renjana 容器")
-            .setContentText("正在管理实例")
+            .setContentTitle(L("Renjana 容器", "Renjana Container"))
+            .setContentText(L("正在管理实例", "Managing instances"))
             .setGroup(GROUP_KEY)
             .setGroupSummary(true)
             .setOnlyAlertOnce(true)
@@ -198,8 +200,8 @@ class InstanceNotificationManager(private val context: Context) {
     fun createForegroundNotification(): Notification {
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_renjana)
-            .setContentTitle("Renjana 容器")
-            .setContentText("容器服务运行中")
+            .setContentTitle(L("Renjana 容器", "Renjana Container"))
+            .setContentText(L("容器服务运行中", "Container service active"))
             .setGroup(GROUP_KEY)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

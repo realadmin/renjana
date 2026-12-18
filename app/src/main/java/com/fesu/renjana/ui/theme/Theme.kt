@@ -1,5 +1,7 @@
 package com.fesu.renjana.ui.theme
 
+import com.fesu.renjana.utils.L
+
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -64,7 +66,7 @@ private val RenjanaDarkColors = darkColorScheme(
 )
 
 /**
- * RenjanaTheme - "隐身容器" design system.
+ * RenjanaTheme - L("隐身容器", "Stealth Container") design system.
  *
  * @param darkTheme True for OLED true-black dark mode
  * @param dynamicColor Always false — Renjana has its own identity, not Material You

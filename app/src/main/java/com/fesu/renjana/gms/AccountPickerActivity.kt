@@ -1,5 +1,7 @@
 package com.fesu.renjana.gms
 
+import com.fesu.renjana.utils.L
+
 import android.app.Activity
 import android.os.Bundle
 import android.widget.ArrayAdapter
@@ -39,7 +41,7 @@ class AccountPickerActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            text = "选择 Google 账号"
+            text = L("选择 Google 账号", "Select Google Account")
             textSize = 20f
         }
         layout.addView(title)
