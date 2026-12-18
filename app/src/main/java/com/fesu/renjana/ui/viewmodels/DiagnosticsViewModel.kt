@@ -54,9 +54,9 @@ class DiagnosticsViewModel(
     private fun buildRealDeviceInfo(application: Application): RealDeviceInfo {
         val serial = try {
             @Suppress("HardwareIds")
-            Build.SERIAL.takeIf { it.isNotBlank() && it != Build.UNKNOWN } ?: "unknown"
+            Build.SERIAL.takeIf { it.isNotBlank() && it != Build.UNKNOWN } ?: "未知"
         } catch (e: SecurityException) {
-            "unknown"
+            "未知"
         }
         val dm = application.resources.displayMetrics
         return RealDeviceInfo(
@@ -65,7 +65,7 @@ class DiagnosticsViewModel(
             manufacturer = Build.MANUFACTURER,
             androidVersion = Build.VERSION.RELEASE,
             sdkInt = Build.VERSION.SDK_INT,
-            fingerprint = try { Build.FINGERPRINT } catch (e: SecurityException) { "unknown" },
+            fingerprint = try { Build.FINGERPRINT } catch (e: SecurityException) { "未知" },
             serial = serial,
             screenDpi = dm.densityDpi,
             screenWidthPx = dm.widthPixels,

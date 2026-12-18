@@ -1,0 +1,25 @@
+Renjana 汉化版 (Chinese localization fork)
+Copyright 2025-2026 The Renjana authors (upstream: https://github.com/josskixg/renjana)
+
+This product is a modified version of Renjana v0.2.0 (commit 14302a5),
+licensed under the Apache License, Version 2.0. You may obtain a copy of
+the License at http://www.apache.org/licenses/LICENSE-2.0
+
+Changes made in this fork (2026-12-18), per Apache License 2.0 Section 4(b):
+- Full Simplified Chinese localization of the user interface
+  (approx. 475 user-visible strings, plus values-zh-rCN resources).
+- README and docs/ tutorials translated into Simplified Chinese.
+- Bug fixes, also submitted upstream as issue #4 and PR #5:
+  1. Resolve launcher <activity-alias> entries to real Activity classes
+     (ApkLoader, StubActivity, WrapperActivity); route running-instance
+     notifications through the isolated InstanceLaunchActivity path.
+  2. Drive guest Activity lifecycle through Activity.perform* entry
+     points so Compose guests compose instead of black-screening.
+  3. Stop hiding the container package from getPackageInfo hooks, which
+     crashed Chromium WebView's ApkInfo in guest processes.
+- Release APKs are signed with a debug certificate because the upstream
+  project ships no release keystore.
+
+The upstream LICENSE file and copyright notices are retained unchanged.
+"Renjana" is the upstream project name, used here only to identify the
+origin of this fork.

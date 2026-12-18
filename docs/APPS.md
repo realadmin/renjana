@@ -1,32 +1,32 @@
-# Apps Screen
+# 应用页
 
-Layar untuk memilih aplikasi yang akan di-clone ke dalam instance virtual.
+选择要克隆进虚拟实例的应用。
 
 ---
 
-## Tampilan
+## 界面
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 |---|---|
-| Search bar | Cari app berdasarkan nama atau package name |
-| List / Grid toggle | Ubah tampilan antara list dan grid |
-| App card | Ikon, nama app, package name |
-| Badge "Cloned" | Muncul jika app sudah punya minimal satu instance |
-| Tombol refresh (↻) | Reload daftar app yang terinstall |
+| 搜索栏 | 按名称或包名搜索应用 |
+| 列表 / 网格切换 | 在列表与网格之间切换 |
+| 应用卡片 | 图标、应用名、包名 |
+| 「已克隆」徽标 | 应用已至少有一个实例时显示 |
+| 刷新按钮 (↻) | 重新加载已装应用列表 |
 
 ---
 
-## Aksi
+## 操作
 
-| Aksi | Cara |
+| 操作 | 方式 |
 |---|---|
-| Cari app | Ketik di search bar |
-| Refresh daftar | Tap tombol **↻** di toolbar |
-| Clone app | Tap pada card app → masuk ke CreateInstanceScreen |
+| 搜索应用 | 在搜索栏输入 |
+| 刷新列表 | 点工具栏 **↻** |
+| 克隆应用 | 点应用卡片 → 进入 CreateInstanceScreen |
 
 ---
 
-## Navigasi
+## 导航
 
-- Tap app → `CreateInstanceScreen` (package name & APK path ter-prefill otomatis)
-- Back → `HomeScreen`
+- 点应用 → `CreateInstanceScreen`（包名与 APK 路径自动预填）
+- 返回 → `HomeScreen`

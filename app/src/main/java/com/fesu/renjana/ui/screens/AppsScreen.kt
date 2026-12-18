@@ -72,11 +72,11 @@ fun AppsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (onNavigateBack != null) "Choose app to clone" else "Apps", fontWeight = FontWeight.Bold) },
+                title = { Text(if (onNavigateBack != null) "选择要克隆的应用" else "应用", fontWeight = FontWeight.Bold) },
                 navigationIcon = if (onNavigateBack != null) {
                     {
                         IconButton(onClick = { onNavigateBack.invoke() }) {
-                            Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
                         }
                     }
                 } else ({}),
@@ -87,11 +87,11 @@ fun AppsScreen(
                     }) {
                         Icon(
                             if (viewMode == AppViewMode.LIST) Icons.Filled.ViewModule else Icons.Filled.ViewList,
-                            contentDescription = if (viewMode == AppViewMode.LIST) "Switch to grid view" else "Switch to list view"
+                            contentDescription = if (viewMode == AppViewMode.LIST) "切换到网格视图" else "切换到列表视图"
                         )
                     }
                     IconButton(onClick = { haptics.tick(); viewModel.refresh() }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = "Refresh")
+                        Icon(Icons.Filled.Refresh, contentDescription = "刷新")
                     }
                 }
             )
@@ -110,8 +110,8 @@ fun AppsScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            placeholder = { Text("Search apps") },
-            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search") },
+            placeholder = { Text("搜索应用") },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "搜索") },
             singleLine = true,
             shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -128,7 +128,7 @@ fun AppsScreen(
                 }
                 error != null -> {
                     Text(
-                        text = "Error: $error",
+                        text = "错误：$error",
                         modifier = Modifier.align(Alignment.Center).padding(16.dp),
                         color = MaterialTheme.colorScheme.error,
                         textAlign = TextAlign.Center
@@ -145,14 +145,14 @@ fun AppsScreen(
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Text(
-                            text = if (searchQuery.isNotBlank()) "No apps match your search" else "No apps found",
+                            text = if (searchQuery.isNotBlank()) "没有与搜索匹配的应用" else "未找到应用",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         if (searchQuery.isBlank()) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Install apps on your device, then create an instance.",
+                                text = "请先在设备上安装应用，然后创建实例。",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
@@ -224,7 +224,7 @@ fun AppListItem(app: AppInfo, isCloned: Boolean, onClick: () -> Unit) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Filled.Check,
-                                contentDescription = "Instance exists",
+                                contentDescription = "已有实例",
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(12.dp)
                             )
@@ -261,7 +261,7 @@ fun AppListItem(app: AppInfo, isCloned: Boolean, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = "Instance exists",
+                        text = "已有实例",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -295,7 +295,7 @@ fun AppGridItem(app: AppInfo, isCloned: Boolean, onClick: () -> Unit) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Filled.Check,
-                                contentDescription = "Instance exists",
+                                contentDescription = "已有实例",
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(12.dp)
                             )

@@ -81,11 +81,11 @@ class InstanceDetailViewModelFactory(
 }
 
 enum class DetailTab(val label: String, val icon: ImageVector) {
-    OVERVIEW("Overview", Icons.Filled.Info),
-    APPS("Apps", Icons.Filled.Apps),
-    CONFIG("Config", Icons.Filled.Settings),
-    DEVICE("Device", Icons.Filled.PhoneAndroid),
-    DANGER("Danger", Icons.Filled.Warning)
+    OVERVIEW("概览", Icons.Filled.Info),
+    APPS("应用", Icons.Filled.Apps),
+    CONFIG("配置", Icons.Filled.Settings),
+    DEVICE("设备", Icons.Filled.PhoneAndroid),
+    DANGER("危险", Icons.Filled.Warning)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -138,7 +138,7 @@ fun InstanceDetailScreen(
 
     if (showStopConfirm) {
         com.fesu.renjana.ui.components.StopConfirmDialog(
-            what = viewModel.instance.value?.appName ?: "this instance",
+            what = viewModel.instance.value?.appName ?: "此实例",
             onConfirm = { showStopConfirm = false; viewModel.stopInstance() },
             onDismiss = { showStopConfirm = false }
         )
@@ -147,54 +147,54 @@ fun InstanceDetailScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Delete Instance", fontWeight = FontWeight.Bold) },
-            text = { Text("This will permanently delete this instance and all its data. This cannot be undone.") },
+            title = { Text("删除实例", fontWeight = FontWeight.Bold) },
+            text = { Text("这将永久删除此实例及其全部数据，且无法恢复。") },
             confirmButton = {
                 TextButton(
                     onClick = { showDeleteDialog = false; viewModel.deleteInstance() },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) { Text("Delete") }
+                ) { Text("删除") }
             },
-            dismissButton = { TextButton(onClick = { showDeleteDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showDeleteDialog = false }) { Text("取消") } }
         )
     }
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("Clear Data", fontWeight = FontWeight.Bold) },
-            text = { Text("This will clear all data for this instance (files, cache, preferences). Continue?") },
+            title = { Text("清除数据", fontWeight = FontWeight.Bold) },
+            text = { Text("这将清除此实例的全部数据（文件、缓存、偏好设置）。是否继续？") },
             confirmButton = {
-                TextButton(onClick = { showClearDialog = false; viewModel.clearData() }) { Text("Clear") }
+                TextButton(onClick = { showClearDialog = false; viewModel.clearData() }) { Text("清除") }
             },
-            dismissButton = { TextButton(onClick = { showClearDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showClearDialog = false }) { Text("取消") } }
         )
     }
     // ── Customize Dialog (color + emoji) ──────────────────────────────────
     if (showCustomizeDialog) {
         val presetColors = listOf(
-            "#F44336" to "Red",
-            "#FF5722" to "Orange",
-            "#FFC107" to "Amber",
-            "#4CAF50" to "Green",
-            "#009688" to "Teal",
-            "#2196F3" to "Blue",
-            "#3F51B5" to "Indigo",
-            "#9C27B0" to "Purple",
-            "#E91E63" to "Pink",
-            "#607D8B" to "Blue Grey",
-            "#795548" to "Brown",
-            "#FF9800" to "Deep Orange"
+            "#F44336" to "红色",
+            "#FF5722" to "橙色",
+            "#FFC107" to "琥珀色",
+            "#4CAF50" to "绿色",
+            "#009688" to "青色",
+            "#2196F3" to "蓝色",
+            "#3F51B5" to "靛蓝色",
+            "#9C27B0" to "紫色",
+            "#E91E63" to "粉色",
+            "#607D8B" to "蓝灰色",
+            "#795548" to "棕色",
+            "#FF9800" to "深橙色"
         )
         var pendingColor by remember { mutableStateOf(instance?.config?.instanceColor) }
         var pendingEmoji by remember { mutableStateOf(instance?.config?.instanceEmoji ?: "") }
         AlertDialog(
             onDismissRequest = { showCustomizeDialog = false },
-            title = { Text("Customize Icon", fontWeight = FontWeight.Bold) },
+            title = { Text("自定义图标", fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     // Color grid
                     Text(
-                        "Accent Color",
+                        "强调色",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -223,13 +223,13 @@ fun InstanceDetailScreen(
                                             CircleShape
                                         ) else Modifier
                                     )
-                                    .clickable(onClickLabel = "Use $name accent color") { pendingColor = hex },
+                                    .clickable(onClickLabel = "使用 $name 强调色") { pendingColor = hex },
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (selected) {
                                     Icon(
                                         Icons.Filled.Check,
-                                        contentDescription = "$name selected",
+                                        contentDescription = "$name 已选中",
                                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -250,7 +250,7 @@ fun InstanceDetailScreen(
                                             CircleShape
                                         ) else Modifier
                                     )
-                                    .clickable(onClickLabel = "Remove accent color") { pendingColor = null },
+                                    .clickable(onClickLabel = "移除强调色") { pendingColor = null },
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
@@ -263,14 +263,14 @@ fun InstanceDetailScreen(
                     }
                     // Emoji input
                     Text(
-                        "Label / Emoji (max 2 chars)",
+                        "标签 / 表情符号（最多 2 个字符）",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedTextField(
                         value = pendingEmoji,
                         onValueChange = { if (it.length <= 2) pendingEmoji = it },
-                        placeholder = { Text("e.g. 2 or 🔥") },
+                        placeholder = { Text("例如：2 或 🔥") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(10.dp),
@@ -282,10 +282,10 @@ fun InstanceDetailScreen(
                 TextButton(onClick = {
                     viewModel.updateVisualConfig(pendingColor, pendingEmoji)
                     showCustomizeDialog = false
-                }) { Text("Save") }
+                }) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { showCustomizeDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showCustomizeDialog = false }) { Text("取消") }
             }
         )
     }
@@ -294,11 +294,11 @@ fun InstanceDetailScreen(
         var editName by remember { mutableStateOf(instance?.appName ?: "") }
         AlertDialog(
             onDismissRequest = { showRenameDialog = false },
-            title = { Text("Rename", fontWeight = FontWeight.Bold) },
+            title = { Text("重命名", fontWeight = FontWeight.Bold) },
             text = {
                 OutlinedTextField(
                     value = editName, onValueChange = { editName = it },
-                    label = { Text("Name") }, singleLine = true,
+                    label = { Text("名称") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
             },
@@ -306,9 +306,9 @@ fun InstanceDetailScreen(
                 TextButton(onClick = {
                     if (editName.isNotBlank()) viewModel.renameInstance(editName.trim())
                     showRenameDialog = false
-                }) { Text("Save") }
+                }) { Text("保存") }
             },
-            dismissButton = { TextButton(onClick = { showRenameDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showRenameDialog = false }) { Text("取消") } }
         )
     }
 
@@ -324,7 +324,7 @@ fun InstanceDetailScreen(
             return@Scaffold
         }
 
-        val dateFormat = remember { SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault()) }
+        val dateFormat = remember { SimpleDateFormat("yyyy年M月d日 HH:mm", Locale.getDefault()) }
 
         Column(
             modifier = Modifier
@@ -355,18 +355,18 @@ fun InstanceDetailScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = onNavigateBack) {
-                            Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
                         }
                         Row {
                             IconButton(onClick = {
                                 val pinned = InstanceShortcutManager.requestPinShortcut(context, inst)
-                                shortcutMessage = if (pinned) "Shortcut added to homescreen"
-                                                  else "Homescreen shortcuts not supported on this launcher"
+                                shortcutMessage = if (pinned) "快捷方式已添加到主屏幕"
+                                                  else "此启动器不支持主屏幕快捷方式"
                             }) {
-                                Icon(Icons.Filled.Home, contentDescription = "Add to homescreen")
+                                Icon(Icons.Filled.Home, contentDescription = "添加到主屏幕")
                             }
                             IconButton(onClick = { showRenameDialog = true }) {
-                                Icon(Icons.Filled.Edit, contentDescription = "Rename")
+                                Icon(Icons.Filled.Edit, contentDescription = "重命名")
                             }
                         }
                     }
@@ -397,7 +397,7 @@ fun InstanceDetailScreen(
                                 )
                             }
                             Text(
-                                text = if (inst.packageName.isNotBlank()) inst.packageName else "Container (${launchEligibility.appCount} apps)",
+                                text = if (inst.packageName.isNotBlank()) inst.packageName else "容器（${launchEligibility.appCount} 个应用）",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -411,7 +411,13 @@ fun InstanceDetailScreen(
                                 )
                             }
                             Text(
-                                text = runningState.name.lowercase().replaceFirstChar { it.uppercase() },
+                                text = when (runningState) {
+                                    InstanceState.RUNNING -> "运行中"
+                                    InstanceState.PAUSED -> "已暂停"
+                                    InstanceState.STOPPED -> "已停止"
+                                    InstanceState.ERROR -> "错误"
+                                    else -> "空闲"
+                                },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = when (runningState) {
                                     InstanceState.RUNNING -> MaterialTheme.colorScheme.primary
@@ -431,7 +437,7 @@ fun InstanceDetailScreen(
                         ) {
                             Icon(Icons.Filled.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Stop", style = MaterialTheme.typography.labelLarge)
+                            Text("停止", style = MaterialTheme.typography.labelLarge)
                         }
                     } else {
                         val appCount = launchEligibility.appCount
@@ -451,9 +457,9 @@ fun InstanceDetailScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 when (appCount) {
-                                    0 -> "Add App to Launch"
-                                    1 -> "Launch Instance"
-                                    else -> "Choose App to Launch"
+                                    0 -> "添加应用以启动"
+                                    1 -> "启动实例"
+                                    else -> "选择要启动的应用"
                                 },
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -462,9 +468,9 @@ fun InstanceDetailScreen(
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = if (appCount == 0) {
-                                    "Add an app to this Instance before launching."
+                                    "启动前请先为此实例添加应用。"
                                 } else {
-                                    "This Instance has multiple apps. Use a play button in Apps."
+                                    "此实例包含多个应用，请在“应用”中使用播放按钮启动。"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -544,7 +550,7 @@ fun InstanceDetailScreen(
                                     )
                                     Column {
                                         Text(
-                                            "Customize",
+                                            "自定义",
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.Medium
                                         )
@@ -555,7 +561,7 @@ fun InstanceDetailScreen(
                                                 if (c != null) append(c)
                                                 if (c != null && !e.isNullOrBlank()) append("  ·  ")
                                                 if (!e.isNullOrBlank()) append(e)
-                                                if (c == null && e.isNullOrBlank()) append("No color or label set")
+                                                if (c == null && e.isNullOrBlank()) append("未设置颜色或标签")
                                             },
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -577,15 +583,15 @@ fun InstanceDetailScreen(
                             }
                         }
                         SectionCard {
-                            InfoRow("Created", dateFormat.format(Date(inst.createdAt)))
+                            InfoRow("创建时间", dateFormat.format(Date(inst.createdAt)))
                             Divider(modifier = Modifier.padding(start = 16.dp))
-                            InfoRow("Last Used", dateFormat.format(Date(inst.lastUsed)))
+                            InfoRow("上次使用", dateFormat.format(Date(inst.lastUsed)))
                             Divider(modifier = Modifier.padding(start = 16.dp))
-                            InfoRow("Version", "${inst.versionName} (${inst.versionCode})")
+                            InfoRow("版本", "${inst.versionName} (${inst.versionCode})")
                             Divider(modifier = Modifier.padding(start = 16.dp))
-                            InfoRow("Instance ID", inst.id)
+                            InfoRow("实例 ID", inst.id)
                             Divider(modifier = Modifier.padding(start = 16.dp))
-                            InfoRow("Data Path", inst.dataPath, maxLines = 2)
+                            InfoRow("数据路径", inst.dataPath, maxLines = 2)
                         }
                         FilledTonalButton(
                             onClick = onNavigateToDiagnostics,
@@ -594,7 +600,7 @@ fun InstanceDetailScreen(
                         ) {
                             Icon(Icons.Filled.BugReport, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Run Diagnostics")
+                            Text("运行诊断")
                         }
                         Spacer(modifier = Modifier.height(32.dp))
                     }
@@ -620,13 +626,13 @@ fun InstanceDetailScreen(
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
                                 Text(
-                                    text = "No apps in this Instance",
+                                    text = "此实例中没有应用",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Add an app before launching this Instance",
+                                    text = "启动此实例前请先添加应用",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -634,9 +640,9 @@ fun InstanceDetailScreen(
                         } else {
                             Text(
                                 text = if (instanceApps.size == 1) {
-                                    "Use the play button to launch this app."
+                                    "使用播放按钮启动此应用。"
                                 } else {
-                                    "Use each app's play button to launch it in this Instance."
+                                    "使用每个应用的播放按钮，在此实例中启动它。"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -646,7 +652,7 @@ fun InstanceDetailScreen(
                                 val running = runningApps.firstOrNull { it.packageName == app.packageName }
                                 val runDuration = running?.let {
                                     val mins = (System.currentTimeMillis() - it.startedAt) / 60_000
-                                    if (mins < 1) "just now" else "for $mins min"
+                                    if (mins < 1) "刚刚" else "$mins 分钟"
                                 }
                                 ListItem(
                                     modifier = Modifier
@@ -671,7 +677,7 @@ fun InstanceDetailScreen(
                                                 style = MaterialTheme.typography.bodySmall
                                             )
                                             Text(
-                                                text = if (running != null) "Running $runDuration" else "Stopped",
+                                                text = if (running != null) "运行中（$runDuration）" else "已停止",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = if (running != null) MaterialTheme.colorScheme.primary
                                                 else MaterialTheme.colorScheme.onSurfaceVariant
@@ -698,7 +704,7 @@ fun InstanceDetailScreen(
                                                 ) {
                                                     Icon(
                                                         Icons.Filled.OpenInNew,
-                                                        contentDescription = "Open ${app.appName}",
+                                                        contentDescription = "打开 ${app.appName}",
                                                         modifier = Modifier.size(16.dp)
                                                     )
                                                 }
@@ -709,7 +715,7 @@ fun InstanceDetailScreen(
                                                 ) {
                                                     Icon(
                                                         Icons.Filled.Close,
-                                                        contentDescription = "Close ${app.appName}",
+                                                        contentDescription = "关闭 ${app.appName}",
                                                         tint = MaterialTheme.colorScheme.error,
                                                         modifier = Modifier.size(20.dp)
                                                     )
@@ -725,7 +731,7 @@ fun InstanceDetailScreen(
                                                 ) {
                                                     Icon(
                                                         Icons.Filled.PlayArrow,
-                                                        contentDescription = "Launch ${app.appName}",
+                                                        contentDescription = "启动 ${app.appName}",
                                                         modifier = Modifier.size(18.dp)
                                                     )
                                                 }
@@ -736,7 +742,7 @@ fun InstanceDetailScreen(
                                                 ) {
                                                     Icon(
                                                         Icons.Filled.Delete,
-                                                        contentDescription = "Remove ${app.appName}",
+                                                        contentDescription = "移除 ${app.appName}",
                                                         tint = MaterialTheme.colorScheme.error,
                                                         modifier = Modifier.size(18.dp)
                                                     )
@@ -756,21 +762,21 @@ fun InstanceDetailScreen(
                         ) {
                             Icon(Icons.Filled.Add, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Add App")
+                            Text("添加应用")
                         }
                         pendingRemovePackage?.let { pkg ->
                             AlertDialog(
                                 onDismissRequest = { pendingRemovePackage = null },
-                                title = { Text("Remove App") },
-                                text = { Text("Remove $pkg from this instance?") },
+                                title = { Text("移除应用") },
+                                text = { Text("从此实例中移除 $pkg？") },
                                 confirmButton = {
                                     TextButton(
                                         onClick = { viewModel.removeApp(pkg); pendingRemovePackage = null },
                                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                                    ) { Text("Remove") }
+                                    ) { Text("移除") }
                                 },
                                 dismissButton = {
-                                    TextButton(onClick = { pendingRemovePackage = null }) { Text("Cancel") }
+                                    TextButton(onClick = { pendingRemovePackage = null }) { Text("取消") }
                                 }
                             )
                         }
@@ -792,32 +798,32 @@ fun InstanceDetailScreen(
                         SectionCard {
                             ConfigToggleRow(
                                 icon = Icons.Filled.CloudOff,
-                                title = "Google Services (GMS)",
-                                subtitle = "Intercept Google Sign-In, Firebase, Play Billing",
+                                title = "Google 服务（GMS）",
+                                subtitle = "拦截 Google 登录、Firebase、Play Billing",
                                 checked = inst.config.enableGms,
                                 onCheckedChange = { viewModel.toggleGms(it) }
                             )
                             Divider(modifier = Modifier.padding(start = 16.dp))
                             ConfigToggleRow(
                                 icon = Icons.Filled.VerifiedUser,
-                                title = "Spoof Signature",
-                                subtitle = "Hide the original APK signature",
+                                title = "伪装签名",
+                                subtitle = "隐藏原始 APK 签名",
                                 checked = inst.config.spoofSignature,
                                 onCheckedChange = { viewModel.toggleSpoofSignature(it) }
                             )
                             Divider(modifier = Modifier.padding(start = 16.dp))
                             ConfigToggleRow(
                                 icon = Icons.Filled.Security,
-                                title = "Anti-Detection",
-                                subtitle = "Prevent detection by target app",
+                                title = "防检测",
+                                subtitle = "防止被目标应用检测",
                                 checked = inst.config.enableAntiDetection,
                                 onCheckedChange = { viewModel.toggleAntiDetection(it) }
                             )
                             Divider(modifier = Modifier.padding(start = 16.dp))
                             ConfigToggleRow(
                                 icon = Icons.Filled.Fingerprint,
-                                title = "Fingerprint Spoofing",
-                                subtitle = "Randomize device fingerprint",
+                                title = "指纹伪装",
+                                subtitle = "随机化设备指纹",
                                 checked = inst.config.enableFingerprint,
                                 onCheckedChange = { viewModel.toggleFingerprint(it) }
                             )
@@ -831,11 +837,11 @@ fun InstanceDetailScreen(
                         SectionCard {
                             ConfigToggleRow(
                                 icon = Icons.Outlined.Layers,
-                                title = "Quick switch bubble",
+                                title = "快速切换悬浮球",
                                 subtitle = if (overlayGranted)
-                                    "Floating bubble to switch between running instances"
+                                    "用于在运行中的实例之间切换的悬浮球"
                                 else
-                                    "Tap to grant overlay permission first",
+                                    "点击以先授予悬浮窗权限",
                                 checked = overlayGranted &&
                                     RenjanaApplication.get().bubbleService != null,
                                 onCheckedChange = { enabled ->
@@ -876,18 +882,18 @@ fun InstanceDetailScreen(
                         SectionCard(containerColor = MaterialTheme.colorScheme.errorContainer) {
                             DangerRow(
                                 icon = Icons.Filled.Clear,
-                                title = "Clear Data",
-                                subtitle = "Reset files, cache, and preferences",
-                                actionText = "Clear",
+                                title = "清除数据",
+                                subtitle = "重置文件、缓存和偏好设置",
+                                actionText = "清除",
                                 onClick = { showClearDialog = true },
                                 textColor = MaterialTheme.colorScheme.onErrorContainer
                             )
                             Divider(modifier = Modifier.padding(start = 16.dp))
                             DangerRow(
                                 icon = Icons.Filled.Delete,
-                                title = "Delete Instance",
-                                subtitle = "Permanently remove this instance",
-                                actionText = "Delete",
+                                title = "删除实例",
+                                subtitle = "永久移除此实例",
+                                actionText = "删除",
                                 onClick = { showDeleteDialog = true },
                                 textColor = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -1058,7 +1064,7 @@ private fun DeviceSpoofSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Randomize from thousands of real device profiles via Tadiphone.",
+                text = "通过 Tadiphone 从数千个真实设备配置中随机生成。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
@@ -1076,19 +1082,19 @@ private fun DeviceSpoofSection(
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text("Randomize", style = MaterialTheme.typography.labelMedium)
+                    Text("随机生成", style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
 
         SectionCard {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                SpoofTextField("Device Model", model, "e.g., Galaxy S23") { model = it }
-                SpoofTextField("Brand", brand, "e.g., Samsung") { brand = it }
-                SpoofTextField("Manufacturer", manufacturer, "e.g., Samsung") { manufacturer = it }
-                SpoofTextField("Android Version", androidVersion, "e.g., 14") { androidVersion = it }
-                SpoofTextField("Android ID", androidId, "16-char hex (auto-generated)") { androidId = it }
-                SpoofTextField("Serial Number", serial, "e.g., RX8N400XXXXX") { serial = it }
+                SpoofTextField("设备型号", model, "例如：Galaxy S23") { model = it }
+                SpoofTextField("品牌", brand, "例如：Samsung") { brand = it }
+                SpoofTextField("制造商", manufacturer, "例如：Samsung") { manufacturer = it }
+                SpoofTextField("Android 版本", androidVersion, "例如：14") { androidVersion = it }
+                SpoofTextField("Android ID", androidId, "16 位十六进制字符（自动生成）") { androidId = it }
+                SpoofTextField("序列号", serial, "例如：RX8N400XXXXX") { serial = it }
             }
         }
 
@@ -1102,7 +1108,7 @@ private fun DeviceSpoofSection(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Text("Save Device Identity", fontWeight = FontWeight.SemiBold)
+            Text("保存设备身份", fontWeight = FontWeight.SemiBold)
         }
 
         // ── Extended Fingerprint Section ──────────────────────────────────
@@ -1112,7 +1118,7 @@ private fun DeviceSpoofSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
-                .clickable(onClickLabel = if (extendedExpanded) "Collapse extended fingerprint" else "Expand extended fingerprint") {
+                .clickable(onClickLabel = if (extendedExpanded) "收起扩展指纹" else "展开扩展指纹") {
                     extendedExpanded = !extendedExpanded
                 }
                 .padding(vertical = 8.dp),
@@ -1120,7 +1126,7 @@ private fun DeviceSpoofSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Extended Fingerprint",
+                text = "扩展指纹",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -1137,35 +1143,35 @@ private fun DeviceSpoofSection(
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
 
                     // Canvas
-                    Text("Canvas", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    SpoofTextField("Canvas Hash (32-char hex)", canvasHash, "e.g., a3f1...") { canvasHash = it }
-                    SpoofTextField("Canvas Noise (0.000–0.099)", canvasNoise, "e.g., 0.042") { canvasNoise = it }
+                    Text("画布", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    SpoofTextField("画布哈希（32 位十六进制字符）", canvasHash, "例如：a3f1...") { canvasHash = it }
+                    SpoofTextField("画布噪声（0.000–0.099）", canvasNoise, "例如：0.042") { canvasNoise = it }
 
                     Divider()
 
                     // Screen
-                    Text("Screen", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    SpoofTextField("Density DPI", screenDensityDpi, "e.g., 440") { screenDensityDpi = it }
-                    SpoofTextField("Width DP", screenWidthDp, "e.g., 392") { screenWidthDp = it }
-                    SpoofTextField("Height DP", screenHeightDp, "e.g., 848") { screenHeightDp = it }
-                    SpoofTextField("Refresh Rate (Hz)", screenRefreshRate, "e.g., 60.0") { screenRefreshRate = it }
+                    Text("屏幕", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    SpoofTextField("密度 DPI", screenDensityDpi, "例如：440") { screenDensityDpi = it }
+                    SpoofTextField("宽度 DP", screenWidthDp, "例如：392") { screenWidthDp = it }
+                    SpoofTextField("高度 DP", screenHeightDp, "例如：848") { screenHeightDp = it }
+                    SpoofTextField("刷新率（Hz）", screenRefreshRate, "例如：60.0") { screenRefreshRate = it }
 
                     Divider()
 
                     // Sensors
-                    Text("Sensors", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    SensorToggleRow("Accelerometer", sensorAccel) { sensorAccel = it }
-                    SensorToggleRow("Gyroscope", sensorGyro) { sensorGyro = it }
-                    SensorToggleRow("Magnetometer", sensorMag) { sensorMag = it }
-                    SensorToggleRow("Barometer", sensorBaro) { sensorBaro = it }
-                    SensorToggleRow("Proximity", sensorProx) { sensorProx = it }
+                    Text("传感器", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    SensorToggleRow("加速度计", sensorAccel) { sensorAccel = it }
+                    SensorToggleRow("陀螺仪", sensorGyro) { sensorGyro = it }
+                    SensorToggleRow("磁力计", sensorMag) { sensorMag = it }
+                    SensorToggleRow("气压计", sensorBaro) { sensorBaro = it }
+                    SensorToggleRow("距离传感器", sensorProx) { sensorProx = it }
 
                     Divider()
 
                     // Battery & Network
-                    Text("Battery & Network", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    SpoofTextField("Battery Capacity (mAh)", batteryCapacity, "e.g., 4500") { batteryCapacity = it }
-                    SpoofTextField("WiFi MAC Prefix", wifiMac, "e.g., AC:37:43") { wifiMac = it }
+                    Text("电池与网络", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    SpoofTextField("电池容量（mAh）", batteryCapacity, "例如：4500") { batteryCapacity = it }
+                    SpoofTextField("WiFi MAC 前缀", wifiMac, "例如：AC:37:43") { wifiMac = it }
                 }
             }
 
@@ -1191,7 +1197,7 @@ private fun DeviceSpoofSection(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Text("Save Extended Identity", fontWeight = FontWeight.SemiBold)
+                Text("保存扩展身份", fontWeight = FontWeight.SemiBold)
             }
         }
 

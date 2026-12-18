@@ -1,40 +1,40 @@
-# Settings Screen
+# 设置页
 
-Layar pengaturan global aplikasi Renjana.
+Renjana 应用的全局设置。
 
 ---
 
-## Appearance
+## 外观
 
-| Pengaturan | Deskripsi |
+| 设置 | 说明 |
 |---|---|
-| Dark Mode | Toggle tema gelap / terang |
-| Accent Color | Pilih warna aksen UI: Blue, Purple, Green, Orange, Pink |
+| 深色模式 | 深色 / 浅色主题开关 |
+| 主题色 | 选择界面强调色：蓝、紫、绿、橙、粉 |
 
 ---
 
-## Data
+## 数据
 
-| Pengaturan | Deskripsi |
+| 设置 | 说明 |
 |---|---|
-| Clear All Instances | Hapus semua instance secara permanen — tidak bisa di-undo, ada dialog konfirmasi |
+| 清除全部实例 | 永久删除全部实例——不可撤销，有确认对话框 |
 
 ---
 
-## Developer
+## 开发者
 
-| Pengaturan | Deskripsi |
+| 设置 | 说明 |
 |---|---|
-| Error Logs | Buka layar log crash dan error teknis |
+| 错误日志 | 打开崩溃与技术错误日志界面 |
 
 ---
 
-## About
+## 关于
 
-Informasi versi app dan build info.
+应用版本与构建信息。
 
 ---
 
-## Navigasi
+## 导航
 
-- Error Logs → `ErrorLogScreen`
+- 错误日志 → `ErrorLogScreen`

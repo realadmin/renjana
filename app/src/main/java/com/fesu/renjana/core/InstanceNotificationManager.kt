@@ -28,7 +28,7 @@ class InstanceNotificationManager(private val context: Context) {
     companion object {
         private const val TAG = "InstanceNotifMgr"
         const val CHANNEL_ID = "renjana_instances"
-        const val CHANNEL_NAME = "Running Instances"
+        const val CHANNEL_NAME = "运行中的实例"
         const val GROUP_KEY = "com.fesu.renjana.INSTANCES"
         const val SUMMARY_NOTIF_ID = 9001
         const val ACTION_OPEN_INSTANCE = "com.fesu.renjana.OPEN_INSTANCE"
@@ -54,7 +54,7 @@ class InstanceNotificationManager(private val context: Context) {
             CHANNEL_NAME,
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Notifications for running container instances"
+            description = "运行中容器实例的通知"
             setShowBadge(false)
         }
         notificationManager.createNotificationChannel(channel)
@@ -88,7 +88,7 @@ class InstanceNotificationManager(private val context: Context) {
             channelName,
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "Notifications from ${instance.appName} running inside Renjana"
+            description = "来自 Renjana 容器中运行的 ${instance.appName} 的通知"
         }
         notificationManager.createNotificationChannel(channel)
         RenjanaLog.d(TAG, "Per-instance channel created: $channelId ($channelName)")
@@ -111,9 +111,13 @@ class InstanceNotificationManager(private val context: Context) {
     fun showInstanceNotification(instance: RunningInstance) {
         val notifId = getNotificationId(instance.instanceId)
 
-        val openIntent = Intent(context, WrapperActivity::class.java).apply {
+        // Route through the same isolated StubActivity launch path as shortcuts.
+        // WrapperActivity is deprecated (zero isolation) and its launcher detection
+        // does not resolve <activity-alias> entries such as AppShare's launcher0.
+        val openIntent = Intent(context, InstanceLaunchActivity::class.java).apply {
             action = ACTION_OPEN_INSTANCE
-            putExtra(WrapperActivity.EXTRA_INSTANCE_ID, instance.instanceId)
+            putExtra(InstanceLaunchActivity.EXTRA_INSTANCE_ID, instance.instanceId)
+            putExtra(InstanceLaunchActivity.EXTRA_PACKAGE_NAME, instance.packageName)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val openPending = PendingIntent.getActivity(
@@ -131,9 +135,9 @@ class InstanceNotificationManager(private val context: Context) {
         )
 
         val statusText = when (instance.state) {
-            InstanceState.RUNNING -> "Running"
-            InstanceState.PAUSED -> "Paused in background"
-            else -> "Active"
+            InstanceState.RUNNING -> "运行中"
+            InstanceState.PAUSED -> "已在后台暂停"
+            else -> "活跃"
         }
 
         val iconBitmap = getAppIconBitmap(instance.packageName)
@@ -142,7 +146,7 @@ class InstanceNotificationManager(private val context: Context) {
             .setSmallIcon(R.drawable.ic_stat_renjana)
             .setContentTitle(instance.appName)
             .setContentText(statusText)
-            .setSubText("Renjana Container")
+            .setSubText("Renjana 容器")
             .setContentIntent(openPending)
             .setGroup(GROUP_KEY)
             .setOngoing(instance.state.isAlive)
@@ -154,7 +158,7 @@ class InstanceNotificationManager(private val context: Context) {
             }
 
         if (instance.state.isAlive) {
-            builder.addAction(0, "Stop", stopPending)
+            builder.addAction(0, "停止", stopPending)
         }
 
         notificationManager.notify(notifId, builder.build())
@@ -179,8 +183,8 @@ class InstanceNotificationManager(private val context: Context) {
     private fun showSummaryNotification() {
         val summary = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_renjana)
-            .setContentTitle("Renjana Container")
-            .setContentText("Managing instances")
+            .setContentTitle("Renjana 容器")
+            .setContentText("正在管理实例")
             .setGroup(GROUP_KEY)
             .setGroupSummary(true)
             .setOnlyAlertOnce(true)
@@ -194,8 +198,8 @@ class InstanceNotificationManager(private val context: Context) {
     fun createForegroundNotification(): Notification {
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_renjana)
-            .setContentTitle("Renjana Container")
-            .setContentText("Container service active")
+            .setContentTitle("Renjana 容器")
+            .setContentText("容器服务运行中")
             .setGroup(GROUP_KEY)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

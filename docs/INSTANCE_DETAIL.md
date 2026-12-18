@@ -1,67 +1,66 @@
-# Instance Detail Screen
+# 实例详情页
 
-Layar detail dan kontrol manajemen untuk satu instance virtual container. Dilengkapi dengan 4 tab navigasi utama dan kontrol runtime real-time.
+单个虚拟容器实例的详情与管理控制界面，含 4 个主标签页与实时运行时控制。
 
 ---
 
-## 📑 Struktur Tab
+## 📑 标签页结构
 
-### 1. Tab Overview
-| Elemen | Deskripsi |
+### 1. 概览页
+| 元素 | 说明 |
 | :--- | :--- |
-| **Status Indicator** | Status live: `Running` 🟢, `Paused` 🟡, `Idle` ⚫ |
-| **Container Info** | Nama instance, base package name, dan subprocess slot (`:p0`–`:p9`) |
-| **Creation Date** | Waktu & tanggal pembuatan container |
-| **Master Controls** | Tombol **▶ Play** (jalankan default) dan **⏹ Stop** (hentikan container) |
+| **状态指示** | 实时状态：`运行中` 🟢、`已暂停` 🟡、`空闲` ⚫ |
+| **容器信息** | 实例名、基础包名与子进程槽位（`:p0`–`:p9`） |
+| **创建日期** | 容器创建的时间与日期 |
+| **主控制** | **▶ 启动**（默认启动）与 **⏹ 停止**（停止容器）按钮 |
 
 ---
 
-### 2. Tab Apps (Multi-App Manager)
-| Elemen | Deskripsi |
+### 2. 应用页（多应用管理）
+| 元素 | 说明 |
 | :--- | :--- |
-| **App List** | Daftar semua aplikasi guest yang terpasang di dalam instance |
-| **Per-App Controls** | Tombol **▶ Play** untuk meluncurkan aplikasi individual, **⏹ Stop**, dan **🗑 Delete** |
-| **Add App Button** | Membuka bottom sheet untuk meng-clone aplikasi tambahan ke dalam container ini |
+| **应用列表** | 该实例内全部客体应用 |
+| **单应用控制** | **▶ 启动**单个应用、**⏹ 停止**、**🗑 删除** |
+| **添加应用按钮** | 打开底部弹窗，把更多应用克隆进此容器 |
 
 ---
 
-### 3. Tab Config
-| Pengaturan | Pilihan Nilai | Keterangan |
+### 3. 配置页
+| 设置 | 可选值 | 说明 |
 | :--- | :---: | :--- |
-| **GMS Virtualization** | `Aktif` / `Nonaktif` | Simulasi Google Play Services & Firebase Auth |
-| **Fingerprint Spoofing** | `Aktif` / `Nonaktif` | Mengacak identitas perangkat virtual |
-| **Signature Spoofing** | `Aktif` / `Nonaktif` | Meniru signature APK asli dari package manager |
-| **Anti-Detection** | `Aktif` / `Nonaktif` | Menyembunyikan jejak container & path virtual |
+| **GMS 虚拟化** | `启用` / `停用` | 模拟 Google Play 服务与 Firebase Auth |
+| **指纹伪装** | `启用` / `停用` | 随机化虚拟设备身份 |
+| **签名伪装** | `启用` / `停用` | 从 PackageManager 伪造原始 APK 签名 |
+| **防检测** | `启用` / `停用` | 隐藏容器痕迹与虚拟路径 |
 
 ---
 
-### 4. Tab Device
-| Parameter | Keterangan |
+### 4. 设备页
+| 参数 | 说明 |
 | :--- | :--- |
-| **Model** | Perangkat virtual yang ditiru (contoh: *Xiaomi POCO X3 Pro*) |
-| **Android ID** | 64-bit hex identifier unik per container |
-| **IMEI** | Nomor IMEI virtual unik |
-| **Build Fingerprint** | String fingerprint hardware yang dispoof |
+| **型号** | 伪装的虚拟设备（如 *Xiaomi POCO X3 Pro*） |
+| **Android ID** | 每容器唯一的 64 位十六进制标识 |
+| **IMEI** | 唯一的虚拟 IMEI 号 |
+| **Build 指纹** | 伪装的硬件指纹字符串 |
 
 > [!TIP]
-> Tap tombol **🎲 Refresh Fingerprint** untuk meng-generate identitas perangkat acak yang baru.
+> 点 **🎲 刷新指纹** 生成一套新的随机设备身份。
 
 ---
 
-## ⚠️ Danger Zone
+## ⚠️ 危险区
 
-| Aksi | Efek |
+| 操作 | 效果 |
 | :--- | :--- |
-| **Clear Data** | Menghapus semua database, shared prefs, dan cache seluruh aplikasi di container ini. |
-| **Delete Instance** | Menghapus container secara permanen beserta seluruh file dan aplikasinya. |
+| **清除数据** | 删除此容器全部应用的数据库、SharedPrefs 与缓存。 |
+| **删除实例** | 永久删除容器及其全部文件与应用。 |
 
 > [!CAUTION]
-> Aksi di Danger Zone bersifat destruktif dan **tidak dapat dibatalkan**. Dialog konfirmasi akan selalu ditampilkan sebelum eksekusi.
+> 危险区操作具有破坏性且**不可撤销**。执行前始终弹出确认对话框。
 
 ---
 
-## 🧭 Navigasi
+## 🧭 导航
 
-- **Back Button** (Toolbar) ➔ Kembali ke `HomeScreen`
-- **Bug Report Icon** (Toolbar) ➔ Menuju ke `DiagnosticsScreen`
-
+- **返回按钮**（工具栏）➔ 回到 `HomeScreen`
+- **Bug 报告图标**（工具栏）➔ 前往 `DiagnosticsScreen`

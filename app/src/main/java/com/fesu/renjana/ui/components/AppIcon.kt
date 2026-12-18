@@ -98,7 +98,7 @@ fun AppIcon(
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
-                contentDescription = "App icon",
+                contentDescription = "应用图标",
                 modifier = iconModifier
             )
         } else {

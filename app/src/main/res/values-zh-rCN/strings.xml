@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Renjana</string>
+    <string name="action_settings">设置</string>
+    <string name="action_about">关于</string>
+
+    <!-- Main Activity -->
+    <string name="title_instances">实例</string>
+    <string name="title_apps">应用</string>
+    <string name="title_accounts">账号</string>
+
+    <!-- Buttons -->
+    <string name="btn_add_instance">添加实例</string>
+    <string name="btn_launch">启动</string>
+    <string name="btn_clone">克隆</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_ok">确定</string>
+
+    <!-- Messages -->
+    <string name="msg_no_instances">暂无实例，点击 + 创建一个。</string>
+    <string name="msg_select_app">选择要克隆的应用</string>
+    <string name="msg_select_account">选择一个 Google 账号</string>
+    <string name="msg_instance_created">实例创建成功</string>
+    <string name="msg_instance_deleted">实例已删除</string>
+    <string name="msg_loading">加载中…</string>
+    <string name="msg_error">发生错误</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_title">删除实例</string>
+    <string name="dialog_delete_message">确定要删除此实例吗？此操作无法撤销。</string>
+</resources>

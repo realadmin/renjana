@@ -1,38 +1,38 @@
-# Create Instance Screen
+# 创建实例页
 
-Layar konfigurasi sebelum membuat instance virtual baru dari sebuah app.
+从某个应用新建虚拟实例前的配置界面。
 
 ---
 
-## Tampilan
+## 界面
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 |---|---|
-| App info | Ikon, nama app, package name (ter-prefill dari AppsScreen) |
-| Toggle opsi | Konfigurasi per-instance yang bisa diaktifkan/nonaktifkan |
+| 应用信息 | 图标、应用名、包名（从 AppsScreen 预填） |
+| 选项开关 | 可逐实例启用/停用的配置 |
 
 ---
 
-## Opsi Konfigurasi
+## 配置选项
 
-| Opsi | Deskripsi |
+| 选项 | 说明 |
 |---|---|
-| Enable GMS | Aktifkan Google Mobile Services virtual untuk instance ini |
-| Enable Fingerprint | Gunakan device fingerprint spoofing (IMEI, Android ID, dll.) |
-| Spoof Signature | Palsukan signature APK agar lolos pengecekan tanda tangan |
-| Enable Anti-Detection | Aktifkan PackageManager hiding, file system hook, stack trace filter |
+| 启用 GMS | 为该实例启用虚拟 Google 移动服务 |
+| 启用指纹 | 使用设备指纹伪装（IMEI、Android ID 等） |
+| 伪装签名 | 伪造 APK 签名以通过签名检查 |
+| 启用防检测 | 启用 PackageManager 隐藏、文件系统 Hook、堆栈过滤 |
 
 ---
 
-## Alur
+## 流程
 
-1. Masuk dari AppsScreen → package name & APK path ter-prefill otomatis
-2. Atur opsi sesuai kebutuhan
-3. Tap **Create** → instance dibuat → kembali ke HomeScreen
+1. 从 AppsScreen 进入 → 包名与 APK 路径自动预填
+2. 按需调整选项
+3. 点**创建** → 实例创建完成 → 返回 HomeScreen
 
 ---
 
-## Navigasi
+## 导航
 
-- Berhasil dibuat → kembali otomatis ke `HomeScreen`
-- Back → `AppsScreen`
+- 创建成功 → 自动返回 `HomeScreen`
+- 返回 → `AppsScreen`

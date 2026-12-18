@@ -35,20 +35,20 @@ import com.fesu.renjana.ui.screens.*
 import kotlinx.coroutines.launch
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
-    object Home : Screen("home", "Home", Icons.Filled.Home)
-    object Apps : Screen("apps?instanceId={instanceId}", "Apps", Icons.Filled.Apps) {
+    object Home : Screen("home", "首页", Icons.Filled.Home)
+    object Apps : Screen("apps?instanceId={instanceId}", "应用", Icons.Filled.Apps) {
         const val BASE_ROUTE = "apps"
         fun createRoute(instanceId: String? = null): String =
             if (instanceId != null) "apps?instanceId=$instanceId" else "apps?instanceId="
     }
-    object Accounts : Screen("accounts", "Accounts", Icons.Filled.People)
-    object Settings : Screen("settings", "Settings", Icons.Filled.Settings)
-    object InstanceDetail : Screen("instance_detail/{instanceId}", "Instance Detail", Icons.Filled.Apps) {
+    object Accounts : Screen("accounts", "账号", Icons.Filled.People)
+    object Settings : Screen("settings", "设置", Icons.Filled.Settings)
+    object InstanceDetail : Screen("instance_detail/{instanceId}", "实例详情", Icons.Filled.Apps) {
         const val BASE_ROUTE = "instance_detail"
         fun createRoute(instanceId: String): String = "$BASE_ROUTE/$instanceId"
     }
-    object ErrorLogs : Screen("error_logs", "Error Logs", Icons.Filled.Apps)
-    object Diagnostics : Screen("diagnostics/{instanceId}", "Diagnostics", Icons.Filled.BugReport) {
+    object ErrorLogs : Screen("error_logs", "错误日志", Icons.Filled.Apps)
+    object Diagnostics : Screen("diagnostics/{instanceId}", "诊断", Icons.Filled.BugReport) {
         const val BASE_ROUTE = "diagnostics"
         fun createRoute(instanceId: String) = "$BASE_ROUTE/$instanceId"
     }
@@ -150,11 +150,11 @@ fun RenjanaApp(
                 if (showDuplicateDialog) {
                     AlertDialog(
                         onDismissRequest = { showDuplicateDialog = false },
-                        title = { Text("App Sudah Di-clone") },
-                        text = { Text("App ini sudah di-clone. Untuk clone lagi, buat instance baru.") },
+                        title = { Text("应用已克隆") },
+                        text = { Text("此应用已克隆。如需再次克隆，请创建新实例。") },
                         confirmButton = {
                             TextButton(onClick = { showDuplicateDialog = false }) {
-                                Text("OK")
+                                Text("确定")
                             }
                         }
                     )
@@ -196,7 +196,7 @@ fun RenjanaApp(
                                     onFailure = { e ->
                                         android.widget.Toast.makeText(
                                             navController.context,
-                                            e.message ?: "Failed to add app",
+                                            e.message ?: "添加应用失败",
                                             android.widget.Toast.LENGTH_SHORT
                                         ).show()
                                     }

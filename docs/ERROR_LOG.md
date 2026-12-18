@@ -1,46 +1,46 @@
-# Error Log Screen
+# 错误日志页
 
-Layar untuk melihat dan mengelola log error teknis dari Renjana.
+查看与管理 Renjana 的技术错误日志。
 
 ---
 
-## Tampilan
+## 界面
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 |---|---|
-| Daftar log | Level error, timestamp, dan preview pesan |
-| Detail log | Full stack trace / pesan error lengkap saat item di-tap |
+| 日志列表 | 错误级别、时间戳与消息预览 |
+| 日志详情 | 点条目查看完整堆栈 / 错误消息 |
 
 ---
 
-## Aksi
+## 操作
 
-| Aksi | Cara |
+| 操作 | 方式 |
 |---|---|
-| Lihat detail error | Tap pada item log |
-| Copy log | Tap **Copy** di detail → salin ke clipboard |
-| Share log | Tap **Share** di detail → kirim via share sheet |
-| Hapus satu log | Tap **Delete** pada item |
-| Hapus semua log | Tap **Clear All** → konfirmasi dialog |
+| 查看错误详情 | 点日志条目 |
+| 复制日志 | 详情里点**复制** → 复制到剪贴板 |
+| 分享日志 | 详情里点**分享** → 经分享面板发送 |
+| 删除单条日志 | 点条目上的**删除** |
+| 删除全部日志 | 点**清除全部** → 确认对话框 |
 
 ---
 
-## Level Error
+## 错误级别
 
-| Level | Keterangan |
+| 级别 | 说明 |
 |---|---|
-| ERROR | Error kritis yang mengganggu fungsi |
-| WARN | Peringatan yang perlu diperhatikan |
-| INFO | Informasi umum (hook loaded, instance started, dll.) |
+| ERROR | 影响功能的严重错误 |
+| WARN | 需要留意的警告 |
+| INFO | 一般信息（Hook 已加载、实例已启动等） |
 
 ---
 
-## Tujuan
+## 目的
 
-Digunakan untuk debugging saat instance bermasalah. Log bisa di-share ke developer untuk laporan bug.
+实例出问题时用于调试。日志可分享给开发者报告 bug。
 
 ---
 
-## Navigasi
+## 导航
 
-- Back → `SettingsScreen`
+- 返回 → `SettingsScreen`

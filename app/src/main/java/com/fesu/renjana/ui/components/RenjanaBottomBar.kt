@@ -84,7 +84,7 @@ fun RenjanaBottomBar(
                         .clickable(
                             interactionSource = interactionSource,
                             indication = LocalIndication.current,
-                            onClickLabel = "Open ${item.label}",
+                            onClickLabel = "打开${item.label}",
                             onClick = { onItemClick(item) }
                         )
                         .padding(vertical = 8.dp),

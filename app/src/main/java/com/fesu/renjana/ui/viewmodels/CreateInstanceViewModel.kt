@@ -151,14 +151,14 @@ class CreateInstanceViewModel(application: Application) : AndroidViewModel(appli
 
                         addAppResult.fold(
                             onSuccess = { _creationSuccess.value = true },
-                            onFailure = { e -> _error.value = e.message ?: "Failed to add app to instance" }
+                            onFailure = { e -> _error.value = e.message ?: "向实例添加应用失败" }
                         )
                     },
-                    onFailure = { e -> _error.value = e.message ?: "Failed to create instance" }
+                    onFailure = { e -> _error.value = e.message ?: "创建实例失败" }
                 )
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Error creating instance: ${e.message}")
-                _error.value = e.message ?: "Failed to create instance"
+                _error.value = e.message ?: "创建实例失败"
             } finally {
                 _isCreating.value = false
             }

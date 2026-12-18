@@ -45,7 +45,7 @@ class AccountsViewModel : ViewModel() {
                 accountManager.getAllAccounts()
                     .catch { e ->
                         RenjanaLog.e(TAG, "Failed to load accounts: ${e.message}")
-                        _error.value = e.message ?: "Failed to load accounts"
+                        _error.value = e.message ?: "加载账号失败"
                         _isLoading.value = false
                     }
                     .collect { list ->
@@ -55,7 +55,7 @@ class AccountsViewModel : ViewModel() {
                     }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load accounts: ${e.message}")
-                _error.value = e.message ?: "Failed to load accounts"
+                _error.value = e.message ?: "加载账号失败"
                 _isLoading.value = false
             }
         }
@@ -77,15 +77,15 @@ class AccountsViewModel : ViewModel() {
                 val virtualizer = ensureVirtualizer()
                 val result = virtualizer.assignAccountToInstance(instanceId, accountId)
                 if (result.isFailure) {
-                    val cause = result.exceptionOrNull()?.message ?: "Unknown error"
-                    RenjanaLog.e(TAG, "Failed to assign account: $cause")
-                    _error.value = "Failed to assign account: $cause"
+                    val cause = result.exceptionOrNull()?.message ?: "未知错误"
+                    RenjanaLog.e(TAG, "分配账号失败：$cause")
+                    _error.value = "分配账号失败：$cause"
                 } else {
                     RenjanaLog.i(TAG, "Account $accountId assigned to instance $instanceId")
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to assign account to instance: ${e.message}")
-                _error.value = e.message ?: "Failed to assign account"
+                _error.value = e.message ?: "分配账号失败"
             }
         }
     }
@@ -107,7 +107,7 @@ class AccountsViewModel : ViewModel() {
                 RenjanaLog.i(TAG, "Account removed from instance $instanceId")
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to remove account from instance: ${e.message}")
-                _error.value = e.message ?: "Failed to remove account"
+                _error.value = e.message ?: "移除账号失败"
             }
         }
     }
@@ -121,15 +121,15 @@ class AccountsViewModel : ViewModel() {
             try {
                 val result = accountManager.removeAccount(accountId)
                 if (result.isFailure) {
-                    val cause = result.exceptionOrNull()?.message ?: "Unknown error"
-                    RenjanaLog.e(TAG, "Failed to delete account: $cause")
-                    _error.value = "Failed to delete account: $cause"
+                    val cause = result.exceptionOrNull()?.message ?: "未知错误"
+                    RenjanaLog.e(TAG, "删除账号失败：$cause")
+                    _error.value = "删除账号失败：$cause"
                 } else {
                     RenjanaLog.i(TAG, "Account deleted: $accountId")
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to delete account: ${e.message}")
-                _error.value = e.message ?: "Failed to delete account"
+                _error.value = e.message ?: "删除账号失败"
             }
         }
     }

@@ -58,8 +58,8 @@ fun ErrorLogScreen(
     if (showClearAllDialog) {
         AlertDialog(
             onDismissRequest = { showClearAllDialog = false },
-            title = { Text("Clear All Logs", fontWeight = FontWeight.Bold) },
-            text = { Text("Delete all crash logs? This cannot be undone.") },
+            title = { Text("清除所有日志", fontWeight = FontWeight.Bold) },
+            text = { Text("删除所有崩溃日志？此操作无法撤销。") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -67,9 +67,9 @@ fun ErrorLogScreen(
                         viewModel.clearAll()
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) { Text("Delete All") }
+                ) { Text("全部删除") }
             },
-            dismissButton = { TextButton(onClick = { showClearAllDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showClearAllDialog = false }) { Text("取消") } }
         )
     }
 
@@ -93,23 +93,23 @@ fun ErrorLogScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Error Logs") },
+                title = { Text("错误日志") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
                     }
                 },
                 actions = {
                     // Capture live logcat
                     IconButton(onClick = { viewModel.captureLogcat() }) {
-                        Icon(Icons.Filled.BugReport, contentDescription = "Capture logcat")
+                        Icon(Icons.Filled.BugReport, contentDescription = "捕获 logcat")
                     }
                     // Clear all
                     if (logs.isNotEmpty()) {
                         IconButton(onClick = { showClearAllDialog = true }) {
                             Icon(
                                 Icons.Filled.Delete,
-                                contentDescription = "Clear all",
+                                contentDescription = "清除全部",
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -153,13 +153,13 @@ fun ErrorLogScreen(
                     }
                     Spacer(modifier = Modifier.height(20.dp))
                     Text(
-                        text = "No error logs",
+                        text = "暂无错误日志",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Crash reports will appear here when something goes wrong",
+                        text = "出现问题时，崩溃报告会显示在这里",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -229,18 +229,18 @@ private fun ErrorLogDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Crash Report") },
+                title = { Text("崩溃报告") },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "Close")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = "关闭")
                     }
                 },
                 actions = {
                     IconButton(onClick = onCopy) {
-                        Icon(Icons.Filled.ContentCopy, contentDescription = "Copy")
+                        Icon(Icons.Filled.ContentCopy, contentDescription = "复制")
                     }
                     IconButton(onClick = onShare) {
-                        Icon(Icons.Filled.Share, contentDescription = "Share")
+                        Icon(Icons.Filled.Share, contentDescription = "分享")
                     }
                 }
             )
@@ -274,7 +274,7 @@ private fun ErrorLogDetailScreen(
 
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("Renjana Crash Log", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("Renjana 崩溃日志", text))
 }
 
 private fun shareLog(context: Context, text: String) {
@@ -290,7 +290,7 @@ private fun shareLog(context: Context, text: String) {
         context = context,
         text = text,
         fileName = fileName,
-        subject = "Renjana Crash Report - $model"
+        subject = "Renjana 崩溃报告 - $model"
     )
 }
 

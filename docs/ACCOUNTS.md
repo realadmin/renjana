@@ -1,36 +1,36 @@
-# Accounts Screen
+# 账号页
 
-Layar manajemen akun Google yang terhubung ke Renjana.
+管理与 Renjana 关联的 Google 账号。
 
 ---
 
-## Tampilan
+## 界面
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 |---|---|
-| Daftar akun | Nama, email, dan tanggal ditambahkan |
-| Empty state | Ilustrasi + panduan jika belum ada akun |
-| FAB (+) | Tombol tambah akun Google baru |
+| 账号列表 | 名称、邮箱与添加日期 |
+| 空状态 | 无账号时的插图与引导 |
+| FAB (+) | 添加新 Google 账号按钮 |
 
 ---
 
-## Aksi
+## 操作
 
-| Aksi | Cara |
+| 操作 | 方式 |
 |---|---|
-| Tambah akun Google | Tap FAB **+** → flow Google Sign-In |
-| Lihat detail akun | Tap pada item akun |
-| Hapus akun | Long-press atau swipe → **Delete** |
+| 添加 Google 账号 | 点 FAB **+** → Google 登录流程 |
+| 查看账号详情 | 点账号条目 |
+| 删除账号 | 长按或滑动 → **删除** |
 
 ---
 
-## Catatan
+## 说明
 
-Akun yang ditambahkan di sini tersedia untuk semua instance yang memiliki **GMS aktif**. Setiap instance bisa menggunakan akun yang berbeda untuk isolasi penuh.
+在此添加的账号可供所有**启用 GMS** 的实例使用。每个实例可使用不同账号，实现完全隔离。
 
 ---
 
-## Navigasi
+## 导航
 
-- FAB (+) → flow Google Sign-In
-- Back → menu utama
+- FAB (+) → Google 登录流程
+- 返回 → 主菜单

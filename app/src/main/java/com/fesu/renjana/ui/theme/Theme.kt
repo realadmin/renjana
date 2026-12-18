@@ -64,7 +64,7 @@ private val RenjanaDarkColors = darkColorScheme(
 )
 
 /**
- * RenjanaTheme - "Stealth Container" design system.
+ * RenjanaTheme - "隐身容器" design system.
  *
  * @param darkTheme True for OLED true-black dark mode
  * @param dynamicColor Always false — Renjana has its own identity, not Material You

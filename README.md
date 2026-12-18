@@ -1,148 +1,169 @@
 <div align="center">
 
-# 🫙 Renjana
+# 🫙 Renjana 汉化版
 
-**Modern Android Multi-App Virtual Container with True Sandbox Isolation & Anti-Detection**
+**现代化 Android 多应用虚拟容器，真沙箱隔离与防检测**
 
 [![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Version](https://img.shields.io/badge/Release-v0.2.0-007ACC?style=for-the-badge&logo=github)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Release-v0.2.0--zh4-007ACC?style=for-the-badge&logo=github)](https://github.com/realadmin/renjana/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-success?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <b>Run unlimited parallel instances & multiple apps per container with isolated filesystem, accounts, and anti-detection — no root required.</b>
+  <b>无限多开并行实例、单容器多应用，文件系统与账号隔离、自带防检测——无需 Root。</b>
 </p>
 
 </div>
 
 ---
 
-## 📖 Overview
+> [!IMPORTANT]
+> 本仓库是 [josskixg/renjana](https://github.com/josskixg/renjana) 的汉化 Fork，基于上游 v0.2.0（`14302a5`），遵循 Apache License 2.0。改动包括：界面完整简体中文汉化（约 475 处可见文字）、README 与教程汉化，以及三个客体启动 bug 的修复（见下）。原项目版权与许可证保持不变，改动说明见 [`NOTICE`](NOTICE)。
 
-**Renjana** is a high-performance Android virtual container engineered to clone, sandbox, and run multiple applications simultaneously. Each instance container operates with fully isolated storage directories, independent Google accounts, unique hardware fingerprints, and dedicated subprocess stacks (`:p0` – `:p9`), without requiring device root or system modifications.
+## 📥 下载汉化版 APK
+
+到 [Releases](https://github.com/realadmin/renjana/releases) 下载最新汉化版：
+
+- `renjana-0.2.0-zh4-arm64-v8a.apk`：64 位 ARM 设备（绝大多数手机）装这个。
+- `renjana-0.2.0-zh4-universal.apk`：不确定架构时装这个（含 arm64-v8a 与 armeabi-v7a）。
+
+要求 Android 10（API 29）以上。APK 使用 debug 证书签名：若手机已装其他签名的 Renjana，需先卸载再安装；汉化版各版同签名，可直接覆盖升级。
+
+## 🐛 本 Fork 修复的三个上游 bug
+
+1. **入口别名崩溃**：客体应用桌面入口是 `<activity-alias>` 时（如 AppShare 的 `launcher0`），上游把别名当真类加载导致 `ClassNotFoundException`。已在 ApkLoader、StubActivity、WrapperActivity 解析别名，运行通知改走隔离启动路径。
+2. **Compose 客体黑屏**：上游直接调用客体 `onCreate/onStart/onResume`，绕过 `Activity.perform*`，客体生命周期停在未创建状态，Compose 界面不组合只剩黑屏。已改走 `performCreate/performStart/...` 委托。
+3. **WebView 客体闪退**：防检测把容器自身包从 `getPackageInfo` 藏掉，Chromium WebView 的 `ApkInfo` 查询自身包拿到空值空指针崩溃。已停止隐藏容器包（Hook 框架包仍隐藏）。
+
+修复已提交上游：[issue #4](https://github.com/josskixg/renjana/issues/4)、[PR #5](https://github.com/josskixg/renjana/pull/5)。
+
+---
+
+## 📖 概述
+
+**Renjana** 是一款高性能 Android 虚拟容器，可克隆、沙箱化并同时运行多个应用。每个实例容器拥有完全隔离的存储目录、独立的 Google 账号、唯一的硬件指纹和专属子进程栈（`:p0` – `:p9`），无需 Root 或修改系统。
 
 > [!NOTE]
-> Powered by the **Pine** dynamic instrumentation framework and **AndroidX Jetpack Compose Material 3** design system.
+> 基于 **Pine** 动态插桩框架与 **AndroidX Jetpack Compose Material 3** 设计系统。
 
 ---
 
-## ✨ Key Features
+## ✨ 核心功能
 
-| Feature | Description |
+| 功能 | 说明 |
 | :--- | :--- |
-| 🗂️ **Multi-Instance Containers** | Clone any installed application or APK into independent, isolated virtual containers. |
-| 📦 **Multi-App Per Container** | Host and launch multiple distinct applications inside a single container instance. |
-| 🔑 **Independent Google Accounts** | Assign and virtualize different Google accounts per container instance. |
-| 🔒 **True Sandbox Data Isolation** | Dedicated `/instances/<id>/packages/<package>/` paths for databases, shared prefs, cache, and DEX cache. |
-| 🧩 **Split APK (App Bundle) Support** | Seamless dynamic loading for modern Google Play multi-split APK architectures. |
-| 🛡️ **Anti-Detection & Fingerprint Spoofing** | Randomize Android ID, IMEI, Build props, signature spoofing, and evasion checks. |
-| 🌱 **Non-Root Operation** | Full user-space virtualization using lightweight ART runtime instrumentation. |
+| 🗂️ **多实例容器** | 把任意已装应用或 APK 克隆进相互隔离的虚拟容器。 |
+| 📦 **单容器多应用** | 一个容器实例内同时托管并启动多个不同应用。 |
+| 🔑 **独立 Google 账号** | 为每个容器实例分配并虚拟化不同的 Google 账号。 |
+| 🔒 **真沙箱数据隔离** | 数据库、SharedPrefs、缓存与 DEX 缓存使用专属 `/instances/<id>/packages/<package>/` 路径。 |
+| 🧩 **Split APK（App Bundle）支持** | 无缝动态加载 Google Play 多分包 APK 架构。 |
+| 🛡️ **防检测与指纹伪装** | 随机化 Android ID、IMEI、Build 属性，签名伪装与检测规避。 |
+| 🌱 **免 Root 运行** | 纯用户空间虚拟化，轻量 ART 运行时插桩。 |
 
 ---
 
-## 🗺️ Roadmap & Milestones
+## 🗺️ 路线图与里程碑
 
-| Milestone / Capability | Status | Target |
-| :--- | :---: | :---: |
-| 📦 Multi-App per Container Instance | ✅ **Completed** | `v0.2.0` |
-| 🧩 Split APK (App Bundle) Loading | ✅ **Completed** | `v0.2.0` |
-| 🔒 Per-App Storage Sandboxing | ✅ **Completed** | `v0.2.0` |
-| 🛡️ GMS & Firebase Client Isolation | ✅ **Completed** | `v0.2.0` |
-| 📱 Hardware Fingerprint Spoofing | ✅ **Completed** | `v0.2.0` |
-| ✍️ Package Signature Spoofing | ✅ **Completed** | `v0.2.0` |
-| 🔌 Xposed Framework Support (Root) | 🔄 *In Planning* | `v0.3.0` |
+| 里程碑 / 能力 | 状态 | 目标 |
+| :--- | :---: | :--- |
+| 📦 单容器多应用 | ✅ **已完成** | `v0.2.0` |
+| 🧩 Split APK（App Bundle）加载 | ✅ **已完成** | `v0.2.0` |
+| 🔒 按应用存储沙箱 | ✅ **已完成** | `v0.2.0` |
+| 🛡️ GMS 与 Firebase 客户端隔离 | ✅ **已完成** | `v0.2.0` |
+| 📱 硬件指纹伪装 | ✅ **已完成** | `v0.2.0` |
+| ✍️ 包签名伪装 | ✅ **已完成** | `v0.2.0` |
+| 🔌 Xposed 框架支持（Root） | 🔄 *规划中* | `v0.3.0` |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ 架构
 
 ```mermaid
 graph TD
-    UI["Jetpack Compose UI (Material 3)"] --> Core["Container Core Layer (InstanceManager / Lifecycle)"]
+    UI["Jetpack Compose 界面 (Material 3)"] --> Core["容器核心层 (InstanceManager / Lifecycle)"]
     Core --> Stub["ActivityStubManager (StubActivity_0 - 9)"]
-    Stub --> Sandbox["VirtualContext (Storage / Prefs / Databases)"]
-    Stub --> Engine["Pine Hook Engine (CoreHooks / AntiDetection)"]
-    Engine --> Guest["Guest Applications (:p0 - :p9 Subprocesses)"]
+    Stub --> Sandbox["VirtualContext (存储 / Prefs / 数据库)"]
+    Stub --> Engine["Pine Hook 引擎 (CoreHooks / AntiDetection)"]
+    Engine --> Guest["客体应用 (:p0 - :p9 子进程)"]
 ```
 
 ---
 
-## 📋 System Requirements
+## 📋 系统要求
 
-- **Operating System:** Android 10.0+ (API Level 29+)
-- **Architecture:** `arm64-v8a`, `armeabi-v7a`
-- **Build Toolchain:** JDK 17, Android Gradle Plugin 8.1.0+, Kotlin 1.9.20
+- **操作系统：** Android 10.0+（API 29+）
+- **架构：** `arm64-v8a`、`armeabi-v7a`
+- **构建工具链：** JDK 17、Android Gradle Plugin 8.1.0+、Kotlin 1.9.20
 
 ---
 
-## 🛠️ Build & Installation
+## 🛠️ 构建与安装
 
-### Prerequisites
-Clone the repository and ensure Android SDK platform tools are configured in your environment:
+### 前置条件
+克隆仓库并确保环境已配置 Android SDK platform tools：
 
 ```bash
-# Clone repository
-git clone https://github.com/fesu/renjana.git
+# 克隆汉化版仓库
+git clone https://github.com/realadmin/renjana.git
 cd renjana
 
-# Debug Build
+# Debug 构建
 ./gradlew assembleDebug
 
-# Release Build (Requires Keystore)
+# Release 构建（需要签名密钥，无密钥时回退 debug 签名）
 ./gradlew assembleRelease
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 快速上手
 
-1. **Install APK**: Install `app-arm64-v8a-release.apk` on your target Android device.
-2. **Grant Permissions**: Launch Renjana and grant required overlay and storage permissions.
-3. **Add Accounts**: (Optional) Navigate to **Accounts** tab and link a Google Account for GMS virtualization.
-4. **Create Container**: Tap **+** on the Home screen, select target apps to clone, configure spoofing options, and tap **Create**.
-5. **Launch & Enjoy**: Tap **▶ Play** to run your virtual instance.
-
----
-
-## 📚 Documentation Index
-
-Detailed module guides are available in the [`docs/`](docs/README.md) directory:
-
-- [🏠 Home Screen Guide](docs/HOME.md) — Container overview, status cards, and quick actions.
-- [📱 Apps Catalog](docs/APPS.md) — APK scanning and cloning interface.
-- [✨ Create Instance Wizard](docs/CREATE_INSTANCE.md) — Container configuration and spoof presets.
-- [⚙️ Instance Detail Screen](docs/INSTANCE_DETAIL.md) — Multi-app launcher, runtime controls, and device config.
-- [🔍 Diagnostics & Hardware](docs/DIAGNOSTICS.md) — Live spoofing verification and hook telemetry.
-- [👤 Accounts Management](docs/ACCOUNTS.md) — Google Sign-In virtualization.
-- [🛠️ Error Logs](docs/ERROR_LOG.md) — In-app crash logging and runtime diagnostics.
-- [🐛 Problem & Post-Mortem Log](PROBLEM.md) — Detailed technical log of 9 resolved virtualization challenges.
+1. **安装 APK**：在目标 Android 设备上安装汉化版 APK（见上方下载）。
+2. **授予权限**：启动 Renjana，授予所需的悬浮窗与存储权限。
+3. **添加账号**：（可选）在**账号**页关联 Google 账号，用于 GMS 虚拟化。
+4. **创建容器**：在首页点 **+**，选择要克隆的应用，配置伪装选项，点**创建**。
+5. **启动使用**：点 **▶ 启动** 运行虚拟实例。
 
 ---
 
-## 💻 Tech Stack
+## 📚 文档索引
 
-| Layer | Component | Version |
-| :--- | :--- | :--- |
-| **Language** | Kotlin | `1.9.20` |
-| **UI Toolkit** | Jetpack Compose BOM | `2023.10.01` |
-| **Local Database** | Room DB | `2.6.0` |
-| **Concurrency** | KotlinX Coroutines | `1.7.3` |
-| **Hook Engine** | Pine Framework | `0.3.0` |
-| **Xposed Bridge** | Pine Xposed Layer | `0.2.0` |
-| **Navigation** | AndroidX Navigation Compose | `2.7.4` |
+各模块详细指南见 [`docs/`](docs/README.md) 目录：
 
----
-
-## 🤝 Contributing
-
-Contributions, bug reports, and feature proposals are welcome! Please check our [Contributing Guidelines](CONTRIBUTING.md) before submitting pull requests.
+- [🏠 首页指南](docs/HOME.md) —— 容器总览、状态卡片与快捷操作。
+- [📱 应用目录](docs/APPS.md) —— APK 扫描与克隆界面。
+- [✨ 创建实例向导](docs/CREATE_INSTANCE.md) —— 容器配置与伪装预设。
+- [⚙️ 实例详情页](docs/INSTANCE_DETAIL.md) —— 多应用启动器、运行时控制与设备配置。
+- [🔍 诊断与硬件](docs/DIAGNOSTICS.md) —— 实时伪装验证与 Hook 遥测。
+- [👤 账号管理](docs/ACCOUNTS.md) —— Google 登录虚拟化。
+- [🛠️ 错误日志](docs/ERROR_LOG.md) —— 应用内崩溃日志与运行时诊断。
+- [🐛 问题与复盘日志](PROBLEM.md) —— 9 个已解决虚拟化难题的详细技术记录（上游原文）。
 
 ---
 
-## ⚖️ License
+## 💻 技术栈
 
-Distributed under the **Apache License 2.0**. See [`LICENSE`](LICENSE) for more details.
+| 层 | 组件 | 版本 |
+| :--- | :--- |
+| **语言** | Kotlin | `1.9.20` |
+| **UI 工具包** | Jetpack Compose BOM | `2023.10.01` |
+| **本地数据库** | Room DB | `2.6.0` |
+| **并发** | KotlinX Coroutines | `1.7.3` |
+| **Hook 引擎** | Pine Framework | `0.3.0` |
+| **Xposed 桥** | Pine Xposed Layer | `0.2.0` |
+| **导航** | AndroidX Navigation Compose | `2.7.4` |
+
+---
+
+## 🤝 参与贡献
+
+欢迎贡献代码、报告 bug 与提出功能建议！提交 PR 前请先阅读[贡献指南](CONTRIBUTING.md)（上游原文）。汉化或修复相关问题也可以在本仓库提 issue。
+
+---
+
+## ⚖️ 许可证
+
+遵循 **Apache License 2.0** 分发，详见 [`LICENSE`](LICENSE)。本 Fork 的改动说明见 [`NOTICE`](NOTICE)。
 
 > [!WARNING]
-> *Disclaimer: Renjana is developed for educational, testing, and research purposes. Please ensure compliance with terms of service of any third-party applications virtualized.*
-
+> *免责声明：Renjana 仅供教育、测试与研究用途。请确保遵守被虚拟化第三方应用的服务条款。*

@@ -64,10 +64,10 @@ fun CreateInstanceScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Create Instance") },
+                title = { Text("创建实例") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = "返回")
                     }
                 }
             )
@@ -105,7 +105,7 @@ fun CreateInstanceScreen(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
-                            text = appName.ifBlank { "Unknown App" },
+                            text = appName.ifBlank { "未知应用" },
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -129,7 +129,7 @@ fun CreateInstanceScreen(
             }
 
             Text(
-                text = "Configuration",
+                text = "配置",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -141,29 +141,29 @@ fun CreateInstanceScreen(
             ) {
                 Column {
                     ConfigToggleRow(
-                        title = "Google services (GMS)",
-                        subtitle = "Support Google Sign-In, Firebase, and Play Billing",
+                        title = "Google 服务（GMS）",
+                        subtitle = "支持 Google 登录、Firebase 和 Play Billing",
                         checked = enableGms,
                         onCheckedChange = { viewModel.updateEnableGms(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "Spoof Signature",
-                        subtitle = "Hide the original APK signature",
+                        title = "伪装签名",
+                        subtitle = "隐藏原始 APK 签名",
                         checked = spoofSignature,
                         onCheckedChange = { viewModel.updateSpoofSignature(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "Anti-Detection",
-                        subtitle = "Prevent detection by target app",
+                        title = "防检测",
+                        subtitle = "防止被目标应用检测到",
                         checked = enableAntiDetection,
                         onCheckedChange = { viewModel.updateEnableAntiDetection(it) }
                     )
                     Divider()
                     ConfigToggleRow(
-                        title = "Device fingerprint spoofing",
-                        subtitle = "Randomize device identity signals",
+                        title = "设备指纹伪装",
+                        subtitle = "随机化设备身份标识",
                         checked = enableFingerprint,
                         onCheckedChange = { viewModel.updateEnableFingerprint(it) }
                     )
@@ -185,9 +185,9 @@ fun CreateInstanceScreen(
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Creating…")
+                    Text("正在创建…")
                 } else {
-                    Text("Create Instance")
+                    Text("创建实例")
                 }
             }
         }
@@ -245,7 +245,7 @@ fun CreateInstanceSheetContent(
     ) {
         // Sheet drag handle label
         Text(
-            text = "Create Instance",
+            text = "创建实例",
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
@@ -273,7 +273,7 @@ fun CreateInstanceSheetContent(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column {
                     Text(
-                        text = appName.ifBlank { "Unknown App" },
+                        text = appName.ifBlank { "未知应用" },
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -303,29 +303,29 @@ fun CreateInstanceSheetContent(
         ) {
             Column {
                 ConfigToggleRow(
-                    title = "Google Mobile Services (GMS)",
-                    subtitle = "Support Google Sign-In, Firebase, and Play Billing",
+                    title = "Google 移动服务（GMS）",
+                    subtitle = "支持 Google 登录、Firebase 和 Play Billing",
                     checked = enableGms,
                     onCheckedChange = { viewModel.updateEnableGms(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "Spoof Signature",
-                    subtitle = "Spoof app signature for compatibility",
+                    title = "伪装签名",
+                    subtitle = "伪装应用签名以提高兼容性",
                     checked = spoofSignature,
                     onCheckedChange = { viewModel.updateSpoofSignature(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "Anti-Detection",
-                    subtitle = "Hide cloned app from detection",
+                    title = "防检测",
+                    subtitle = "隐藏克隆应用，避免被检测",
                     checked = enableAntiDetection,
                     onCheckedChange = { viewModel.updateEnableAntiDetection(it) }
                 )
                 Divider()
                 ConfigToggleRow(
-                    title = "Device Fingerprint Spoofing",
-                    subtitle = "Randomize device identity signals",
+                    title = "设备指纹伪装",
+                    subtitle = "随机化设备身份标识",
                     checked = enableFingerprint,
                     onCheckedChange = { viewModel.updateEnableFingerprint(it) }
                 )
@@ -345,7 +345,7 @@ fun CreateInstanceSheetContent(
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             } else {
-                Text("Create Instance")
+                Text("创建实例")
             }
         }
 

@@ -31,12 +31,12 @@ fun StatHeader(
     ) {
         StatCard(
             value = totalInstances.toString(),
-            label = "Instances",
+            label = "实例",
             modifier = Modifier.weight(1f)
         )
         StatCard(
             value = runningCount.toString(),
-            label = "Running",
+            label = "运行中",
             modifier = Modifier.weight(1f),
             highlight = runningCount > 0
         )

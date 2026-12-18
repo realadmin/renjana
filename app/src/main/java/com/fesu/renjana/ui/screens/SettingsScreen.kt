@@ -41,11 +41,11 @@ import com.fesu.renjana.ui.theme.AccentPurple
 data class AccentOption(val name: String, val color: Color)
 
 private val accentOptions = listOf(
-    AccentOption("Blue", AccentBlue),
-    AccentOption("Purple", AccentPurple),
-    AccentOption("Green", AccentGreen),
-    AccentOption("Orange", AccentOrange),
-    AccentOption("Pink", AccentPink),
+    AccentOption("蓝色", AccentBlue),
+    AccentOption("紫色", AccentPurple),
+    AccentOption("绿色", AccentGreen),
+    AccentOption("橙色", AccentOrange),
+    AccentOption("粉色", AccentPink),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -65,8 +65,8 @@ fun SettingsScreen(
     if (showClearAllDialog) {
         AlertDialog(
             onDismissRequest = { showClearAllDialog = false },
-            title = { Text("Clear All Data", fontWeight = FontWeight.Bold) },
-            text = { Text("This will delete ALL instances and their data. This cannot be undone.") },
+            title = { Text("清除所有数据", fontWeight = FontWeight.Bold) },
+            text = { Text("这将删除所有实例及其数据。此操作无法撤销。") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -74,16 +74,16 @@ fun SettingsScreen(
                         showClearAllDialog = false
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) { Text("Delete All") }
+                ) { Text("全部删除") }
             },
-            dismissButton = { TextButton(onClick = { showClearAllDialog = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showClearAllDialog = false }) { Text("取消") } }
         )
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings", fontWeight = FontWeight.Bold) }
+                title = { Text("设置", fontWeight = FontWeight.Bold) }
             )
         },
         containerColor = MaterialTheme.colorScheme.background,
@@ -97,12 +97,12 @@ fun SettingsScreen(
     ) {
 
         // ── Appearance ──
-        SectionTitle("Appearance")
+        SectionTitle("外观")
         SettingsCard {
             SettingsToggleRow(
                 icon = Icons.Filled.Brightness6,
-                title = "Dark Mode",
-                subtitle = "True black OLED theme",
+                title = "深色模式",
+                subtitle = "纯黑 OLED 主题",
                 checked = darkMode,
                 onCheckedChange = onToggleDarkMode
             )
@@ -111,9 +111,9 @@ fun SettingsScreen(
         SettingsCard {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Palette, contentDescription = "Accent Color", modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.Filled.Palette, contentDescription = "强调色", modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.width(16.dp))
-                    Text("Accent Color", style = MaterialTheme.typography.bodyLarge)
+                    Text("强调色", style = MaterialTheme.typography.bodyLarge)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -125,11 +125,11 @@ fun SettingsScreen(
                                 .clip(CircleShape)
                                 .background(option.color)
                                 .semantics {
-                                    contentDescription = "${option.name} accent color"
+                                    contentDescription = "${option.name}强调色"
                                     selected = isSelected
                                 }
                                 .clickable(
-                                    onClickLabel = "Use ${option.name} accent color",
+                                    onClickLabel = "使用${option.name}强调色",
                                     onClick = { onAccentChange(option.color) }
                                 ),
                             contentAlignment = Alignment.Center
@@ -146,16 +146,16 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // ── Storage ──
-        SectionTitle("Storage")
+        SectionTitle("存储")
         SettingsCard {
-            SettingsInfoRow(icon = Icons.Filled.Storage, title = "Instances", value = "$instanceCount")
+            SettingsInfoRow(icon = Icons.Filled.Storage, title = "实例", value = "$instanceCount")
         }
         Spacer(modifier = Modifier.height(8.dp))
         SettingsCard {
             ClickableRow(
                 icon = Icons.Filled.CleaningServices,
-                title = "Clear All Data",
-                subtitle = "Delete all instances and their data",
+                title = "清除所有数据",
+                subtitle = "删除所有实例及其数据",
                 isDanger = true,
                 onClick = { showClearAllDialog = true }
             )
@@ -164,20 +164,20 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // ── Diagnostics ──
-        SectionTitle("Diagnostics")
+        SectionTitle("诊断")
         SettingsCard {
             SettingsInfoRow(
                 icon = Icons.Filled.Info,
-                title = "Per-instance notifications",
-                value = "Active"
+                title = "每个实例的通知",
+                value = "已启用"
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
         SettingsCard {
             ClickableRow(
                 icon = Icons.Filled.BugReport,
-                title = "Error Logs",
-                subtitle = "View crash reports and logcat captures",
+                title = "错误日志",
+                subtitle = "查看崩溃报告和 logcat 捕获记录",
                 isDanger = false,
                 onClick = onNavigateToErrorLogs
             )
@@ -186,13 +186,13 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // ── About ──
-        SectionTitle("About")
+        SectionTitle("关于")
         SettingsCard {
-            SettingsInfoRow(icon = Icons.Filled.Info, title = "Version", value = BuildConfig.VERSION_NAME)
+            SettingsInfoRow(icon = Icons.Filled.Info, title = "版本", value = BuildConfig.VERSION_NAME)
         }
         Spacer(modifier = Modifier.height(8.dp))
         SettingsCard {
-            SettingsInfoRow(icon = Icons.Filled.Code, title = "Application", value = "Renjana Container")
+            SettingsInfoRow(icon = Icons.Filled.Code, title = "应用", value = "Renjana 容器")
         }
         Spacer(modifier = Modifier.height(8.dp))
         SettingsCard {
@@ -207,7 +207,7 @@ fun SettingsScreen(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Created by", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("作者", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("JOSSKIXG", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
             }
@@ -216,13 +216,13 @@ fun SettingsScreen(
         SettingsCard {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Renjana is an Android virtual container that enables running multiple instances of the same app with different accounts.",
+                    text = "Renjana 是一款 Android 虚拟容器，可使用不同账号运行同一应用的多个实例。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "For educational and research purposes only.",
+                    text = "仅供教育和研究用途。",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline
                 )

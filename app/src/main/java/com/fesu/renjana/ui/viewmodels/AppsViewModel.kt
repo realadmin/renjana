@@ -40,7 +40,7 @@ class AppsViewModel : ViewModel() {
                 RenjanaLog.d(TAG, "Loaded ${result.size} apps")
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load apps: ${e.message}")
-                _error.value = e.message ?: "Unknown error"
+                _error.value = e.message ?: "未知错误"
             } finally {
                 _isLoading.value = false
             }

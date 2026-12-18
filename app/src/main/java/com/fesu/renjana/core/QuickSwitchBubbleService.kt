@@ -280,7 +280,7 @@ class QuickSwitchBubbleService : Service() {
 
             // Header label
             addView(TextView(this@QuickSwitchBubbleService).apply {
-                text = "Running Apps"
+                text = "运行中的应用"
                 setTextColor(0xFFBBBBCC.toInt())
                 textSize = 11f
                 setPadding(
@@ -371,7 +371,7 @@ class QuickSwitchBubbleService : Service() {
                 })
                 addView(TextView(this@QuickSwitchBubbleService).apply {
                     val mins = (System.currentTimeMillis() - app.startedAt) / 60_000
-                    text = if (mins < 1) "running · just now" else "running · $mins min"
+                    text = if (mins < 1) "运行中 · 刚刚启动" else "运行中 · $mins 分钟"
                     setTextColor(0xFF4CAF50.toInt())
                     textSize = 11f
                 })

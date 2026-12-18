@@ -45,7 +45,7 @@ class ErrorLogViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to load logs", e)
-                _message.value = "Failed to load logs: ${e.message}"
+                _message.value = "加载日志失败：${e.message}"
             } finally {
                 _isLoading.value = false
             }
@@ -59,7 +59,7 @@ class ErrorLogViewModel : ViewModel() {
                     errorLogManager.readLog(fileName)
                 }
             } catch (e: Exception) {
-                _message.value = "Failed to read log: ${e.message}"
+                _message.value = "读取日志失败：${e.message}"
             }
         }
     }
@@ -74,9 +74,9 @@ class ErrorLogViewModel : ViewModel() {
                 withContext(Dispatchers.IO) { errorLogManager.deleteLog(fileName) }
                 _selectedLogContent.value = null
                 loadLogs()
-                _message.value = "Log deleted"
+                _message.value = "日志已删除"
             } catch (e: Exception) {
-                _message.value = "Failed to delete: ${e.message}"
+                _message.value = "删除失败：${e.message}"
             }
         }
     }
@@ -86,9 +86,9 @@ class ErrorLogViewModel : ViewModel() {
             try {
                 val count = withContext(Dispatchers.IO) { errorLogManager.clearAll() }
                 loadLogs()
-                _message.value = "Cleared $count logs"
+                _message.value = "已清除 $count 条日志"
             } catch (e: Exception) {
-                _message.value = "Failed to clear: ${e.message}"
+                _message.value = "清除失败：${e.message}"
             }
         }
     }
@@ -98,13 +98,13 @@ class ErrorLogViewModel : ViewModel() {
             try {
                 val file = withContext(Dispatchers.IO) { errorLogManager.saveLogcatSnapshot() }
                 if (file != null) {
-                    _message.value = "Logcat snapshot saved"
+                    _message.value = "Logcat 快照已保存"
                     loadLogs()
                 } else {
-                    _message.value = "Failed to capture logcat"
+                    _message.value = "捕获 Logcat 失败"
                 }
             } catch (e: Exception) {
-                _message.value = "Failed: ${e.message}"
+                _message.value = "失败：${e.message}"
             }
         }
     }

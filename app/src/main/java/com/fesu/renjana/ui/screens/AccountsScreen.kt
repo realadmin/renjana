@@ -35,10 +35,10 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Accounts", fontWeight = FontWeight.Bold) },
+                title = { Text("账号", fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = { /* add account */ }) {
-                        Icon(Icons.Filled.Add, contentDescription = "Add account")
+                        Icon(Icons.Filled.Add, contentDescription = "添加账号")
                     }
                 }
             )
@@ -92,13 +92,13 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "No accounts yet",
+                    text = "暂无账号",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Linked Google accounts for instances will appear here",
+                    text = "为实例关联的 Google 账号将显示在这里",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -112,7 +112,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
             ) {
                 items(accounts.size) { index ->
                     val account = accounts[index]
-                    val dateFormat = remember { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()) }
+                    val dateFormat = remember { SimpleDateFormat("yyyy年M月d日", Locale.getDefault()) }
                     StaggeredEntrance(index = index) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -134,7 +134,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             Icons.Filled.AccountCircle,
-                                            contentDescription = "Account",
+                                            contentDescription = "账号",
                                             modifier = Modifier.size(28.dp),
                                             tint = MaterialTheme.colorScheme.onPrimaryContainer
                                         )
@@ -157,7 +157,7 @@ fun AccountsScreen(viewModel: AccountsViewModel = androidx.lifecycle.viewmodel.c
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "Added ${dateFormat.format(Date(account.createdAt))}",
+                                        text = "添加于 ${dateFormat.format(Date(account.createdAt))}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.outline
                                     )

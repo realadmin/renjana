@@ -17,7 +17,7 @@ fun ConfirmDialog(
     title: String,
     message: String,
     confirmLabel: String,
-    dismissLabel: String = "Cancel",
+    dismissLabel: String = "取消",
     destructive: Boolean = true,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
@@ -49,9 +49,9 @@ fun StopConfirmDialog(
     onDismiss: () -> Unit
 ) {
     ConfirmDialog(
-        title = "Stop $what?",
-        message = "$what will be closed. Unsaved state inside the app is lost.",
-        confirmLabel = "Stop",
+        title = "停止 $what？",
+        message = "$what 将被关闭，应用内未保存的状态将丢失。",
+        confirmLabel = "停止",
         onConfirm = onConfirm,
         onDismiss = onDismiss
     )

@@ -116,10 +116,10 @@ class InstanceDetailViewModel(
             try {
                 when (val result = instanceLauncher.launchApp(instanceId, packageName)) {
                     is com.fesu.renjana.core.LaunchResult.Success -> {
-                        _actionSuccess.value = "App launched"
+                        _actionSuccess.value = "应用已启动"
                     }
                     is com.fesu.renjana.core.LaunchResult.FallbackNoIsolation -> {
-                        _actionSuccess.value = "⚠️ Running without isolation: ${result.reason}"
+                        _actionSuccess.value = "⚠️ 正在无隔离运行：${result.reason}"
                     }
                     is com.fesu.renjana.core.LaunchResult.Failure -> {
                         _error.value = result.message
@@ -127,7 +127,7 @@ class InstanceDetailViewModel(
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to launch app $packageName: ${e.message}")
-                _error.value = e.message ?: "Failed to launch app"
+                _error.value = e.message ?: "启动应用失败"
             }
         }
     }
@@ -138,7 +138,7 @@ class InstanceDetailViewModel(
                 instanceManager.removeAppFromInstance(instanceId, packageName)
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to remove app $packageName: ${e.message}")
-                _error.value = e.message ?: "Failed to remove app"
+                _error.value = e.message ?: "移除应用失败"
             }
         }
     }
@@ -176,10 +176,10 @@ class InstanceDetailViewModel(
                 val inst = instanceManager.getInstanceById(instanceId)
                 _instance.value = inst
                 if (inst == null) {
-                    _error.value = "Instance not found"
+                    _error.value = "未找到实例"
                 }
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to load instance"
+                _error.value = e.message ?: "加载实例失败"
             } finally {
                 _isLoading.value = false
             }
@@ -191,9 +191,9 @@ class InstanceDetailViewModel(
             try {
                 instanceManager.updateAppName(instanceId, newName)
                 _instance.value = _instance.value?.copy(appName = newName)
-                _actionSuccess.value = "Renamed to $newName"
+                _actionSuccess.value = "已重命名为 $newName"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to rename"
+                _error.value = e.message ?: "重命名失败"
             }
         }
     }
@@ -203,9 +203,9 @@ class InstanceDetailViewModel(
             try {
                 instanceManager.updateInstanceConfig(instanceId, config)
                 _instance.value = _instance.value?.copy(config = config)
-                _actionSuccess.value = "Configuration updated"
+                _actionSuccess.value = "配置已更新"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to update config"
+                _error.value = e.message ?: "更新配置失败"
             }
         }
     }
@@ -249,9 +249,9 @@ class InstanceDetailViewModel(
                         spoofSerial = serial?.ifBlank { null },
                     )
                 )
-                _actionSuccess.value = "Device identity updated"
+                _actionSuccess.value = "设备身份已更新"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to update device spoof"
+                _error.value = e.message ?: "更新设备身份伪装失败"
             }
         }
     }
@@ -260,9 +260,9 @@ class InstanceDetailViewModel(
         viewModelScope.launch {
             try {
                 instanceManager.clearInstanceData(instanceId)
-                _actionSuccess.value = "Data cleared"
+                _actionSuccess.value = "数据已清除"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to clear data"
+                _error.value = e.message ?: "清除数据失败"
             }
         }
     }
@@ -273,7 +273,7 @@ class InstanceDetailViewModel(
                 instanceManager.deleteInstance(instanceId)
                 _isDeleted.value = true
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to delete instance"
+                _error.value = e.message ?: "删除实例失败"
             }
         }
     }
@@ -290,7 +290,7 @@ class InstanceDetailViewModel(
                 }
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to launch instance: ${e.message}")
-                _error.value = e.message ?: "Failed to launch instance"
+                _error.value = e.message ?: "启动实例失败"
             }
         }
     }
@@ -304,7 +304,7 @@ class InstanceDetailViewModel(
                 )
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "Failed to stop instance: ${e.message}")
-                _error.value = e.message ?: "Failed to stop instance"
+                _error.value = e.message ?: "停止实例失败"
             }
         }
     }
@@ -342,7 +342,7 @@ class InstanceDetailViewModel(
                 )
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "randomizeDeviceProfile failed: ${e.message}")
-                _error.value = "Failed to fetch device profile: ${e.message}"
+                _error.value = "获取设备档案失败：${e.message}"
             } finally {
                 _isFetchingDevice.value = false
             }
@@ -358,9 +358,9 @@ class InstanceDetailViewModel(
             try {
                 instanceManager.updateExtendedFingerprint(instanceId, config)
                 _instance.value = _instance.value?.copy(config = config)
-                _actionSuccess.value = "Extended fingerprint updated"
+                _actionSuccess.value = "扩展指纹已更新"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to update fingerprint"
+                _error.value = e.message ?: "更新指纹失败"
             }
         }
     }
@@ -376,9 +376,9 @@ class InstanceDetailViewModel(
             try {
                 instanceManager.updateVisualConfig(instanceId, newConfig.instanceColor, newConfig.instanceEmoji)
                 _instance.value = current.copy(config = newConfig)
-                _actionSuccess.value = "Accent color updated"
+                _actionSuccess.value = "主题色已更新"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to update color"
+                _error.value = e.message ?: "更新主题色失败"
             }
         }
     }
@@ -390,9 +390,9 @@ class InstanceDetailViewModel(
             try {
                 instanceManager.updateVisualConfig(instanceId, newConfig.instanceColor, newConfig.instanceEmoji)
                 _instance.value = current.copy(config = newConfig)
-                _actionSuccess.value = "Label updated"
+                _actionSuccess.value = "标签已更新"
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to update emoji"
+                _error.value = e.message ?: "更新标签失败"
             }
         }
     }
@@ -405,7 +405,7 @@ class InstanceDetailViewModel(
                 instanceManager.updateVisualConfig(current.id, newConfig.instanceColor, newConfig.instanceEmoji)
                 _instance.value = current.copy(config = newConfig)
             } catch (e: Exception) {
-                _error.value = "Failed to save: ${e.message}"
+                _error.value = "保存失败：${e.message}"
             }
         }
     }

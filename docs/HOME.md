@@ -1,44 +1,43 @@
-# Home Screen
+# 首页
 
-Layar utama Renjana yang menampilkan dashboard overview dan daftar seluruh instance virtual container yang aktif maupun idle.
+Renjana 的主界面，展示总览面板与全部虚拟容器实例（运行中与空闲）列表。
 
 ---
 
-## 🎨 Tampilan UI
+## 🎨 界面元素
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 | :--- | :--- |
-| **Stat Header** | Ringkasan metrik: Jumlah container aktif vs total instance |
-| **List / Grid Toggle** | Mengubah mode tampilan antara list vertikal ringkas atau grid 2 kolom |
-| **Instance Card** | Menampilkan ikon app (atau mini grid 2x2 multi-app), nama container, status badge, dan tanggal pembuatan |
-| **FAB (+)** | Floating Action Button untuk membuka wizard pembuatan instance baru |
+| **统计栏** | 指标摘要：运行中容器数 / 实例总数 |
+| **列表 / 网格切换** | 在紧凑竖向列表与双列网格之间切换 |
+| **实例卡片** | 显示应用图标（或多应用 2x2 小网格）、容器名、状态徽标与创建日期 |
+| **FAB (+)** | 悬浮按钮，打开新建实例向导 |
 
 ---
 
-## 🎮 Aksi Cepat
+## 🎮 快捷操作
 
-| Aksi | Interaksi |
+| 操作 | 交互方式 |
 | :--- | :--- |
-| **Buat Instance Baru** | Tap FAB **+** ➔ Pilih aplikasi pada `AppsScreen` |
-| **Jalankan Container** | Tap tombol **▶ Play** pada card container |
-| **Hentikan Container** | Tap tombol **⏹ Stop** pada card container yang sedang aktif |
-| **Buka Manajemen Instance** | Tap body card container untuk masuk ke `InstanceDetailScreen` |
-| **Edit / Hapus Instance** | Long-press card container ➔ Pilih menu konteks **Edit** atau **Delete** |
+| **新建实例** | 点 FAB **+** ➔ 在 `AppsScreen` 选择应用 |
+| **启动容器** | 点容器卡片上的 **▶ 启动** |
+| **停止容器** | 点运行中卡片上的 **⏹ 停止** |
+| **打开实例管理** | 点卡片主体进入 `InstanceDetailScreen` |
+| **编辑 / 删除实例** | 长按容器卡片 ➔ 选择上下文菜单**编辑**或**删除** |
 
 ---
 
-## 🚦 Indikator Status Container
+## 🚦 容器状态指示
 
-| Status | Indikator | Arti Status |
+| 状态 | 指示 | 含义 |
 | :--- | :---: | :--- |
-| **Running** | 🟢 Hijau | Container dan proses guest sedang aktif berjalan di subprocess (`:p0`–`:p9`) |
-| **Paused** | 🟡 Kuning | Container dalam keadaan paused / background |
-| **Idle** | ⚫ Abu-abu | Container dalam keadaan mati / belum dijalankan |
+| **运行中** | 🟢 绿色 | 容器与客体进程正在子进程（`:p0`–`:p9`）中活跃运行 |
+| **已暂停** | 🟡 黄色 | 容器处于暂停 / 后台状态 |
+| **空闲** | ⚫ 灰色 | 容器已停止 / 尚未启动 |
 
 ---
 
-## 🧭 Alur Navigasi
+## 🧭 导航
 
-- **Tap Card** ➔ Buka [`InstanceDetailScreen`](INSTANCE_DETAIL.md)
-- **Tap FAB (+)** ➔ Buka [`AppsScreen`](APPS.md)
-
+- **点卡片** ➔ 打开 [`InstanceDetailScreen`](INSTANCE_DETAIL.md)
+- **点 FAB (+)** ➔ 打开 [`AppsScreen`](APPS.md)

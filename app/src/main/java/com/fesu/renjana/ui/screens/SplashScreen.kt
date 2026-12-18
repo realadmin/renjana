@@ -193,7 +193,7 @@ fun SplashScreen(
 
             // Tagline
             Text(
-                text     = "Virtual Container Engine",
+                text     = "虚拟容器引擎",
                 modifier = Modifier.alpha(tagAlpha.value),
                 style = TextStyle(
                     fontFamily    = BodyFont,

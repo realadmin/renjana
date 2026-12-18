@@ -39,7 +39,7 @@ class AccountPickerActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            text = "Select Google Account"
+            text = "选择 Google 账号"
             textSize = 20f
         }
         layout.addView(title)

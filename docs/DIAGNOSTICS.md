@@ -1,36 +1,36 @@
-# Diagnostics Screen
+# 诊断页
 
-Layar teknis untuk membandingkan konfigurasi virtual instance vs info device nyata.
+对比虚拟实例配置与真实设备信息的技术界面。
 
 ---
 
-## Tampilan
+## 界面
 
-| Elemen | Deskripsi |
+| 元素 | 说明 |
 |---|---|
-| Real Device Info | Data device fisik aktual |
-| Instance Config | Nilai yang dipakai instance (spoofed) |
-| Visualisasi | Grafik perbandingan nilai real vs spoofed |
+| 真实设备信息 | 物理设备的实际数据 |
+| 实例配置 | 实例使用的（伪装）值 |
+| 可视化 | 真实值 vs 伪装值的对比图 |
 
 ---
 
-## Field yang Dibandingkan
+## 对比字段
 
-| Field | Real Device | Instance (Spoofed) |
+| 字段 | 真实设备 | 实例（伪装） |
 |---|---|---|
-| Model | Device asli | Nilai yang di-spoof |
-| Android ID | ID asli | ID yang di-generate |
-| Build Fingerprint | Fingerprint asli | Fingerprint palsu |
-| IMEI | IMEI asli | IMEI virtual |
+| 型号 | 真实设备 | 伪装值 |
+| Android ID | 真实 ID | 生成的 ID |
+| Build 指纹 | 真实指纹 | 伪造指纹 |
+| IMEI | 真实 IMEI | 虚拟 IMEI |
 
 ---
 
-## Tujuan
+## 目的
 
-Verifikasi bahwa anti-detection dan fingerprint spoofing berjalan benar. Nilai yang dilihat app target seharusnya **berbeda** dari nilai device nyata.
+验证防检测与指纹伪装是否正常工作。目标应用看到的值应当与真实设备值**不同**。
 
 ---
 
-## Navigasi
+## 导航
 
-- Back → `InstanceDetailScreen`
+- 返回 → `InstanceDetailScreen`

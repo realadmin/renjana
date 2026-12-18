@@ -24,8 +24,8 @@ data class InstanceLaunchData(
 )
 
 internal fun launchInstanceGateFailure(appCount: Int): LaunchResult.Failure? = when {
-    appCount == 0 -> LaunchResult.Failure("No apps added to this instance. Add an app first.")
-    appCount > 1 -> LaunchResult.Failure("Multiple apps in this instance. Choose an app to launch.")
+    appCount == 0 -> LaunchResult.Failure("此实例尚未添加应用，请先添加应用。")
+    appCount > 1 -> LaunchResult.Failure("此实例中有多个应用，请选择要启动的应用。")
     else -> null
 }
 
@@ -93,7 +93,7 @@ class InstanceLauncher(private val context: Context) {
                 val instanceManager = RenjanaApplication.get().instanceManager
                 val instance = withContext(Dispatchers.IO) {
                     instanceManager.getInstanceById(instanceId)
-                } ?: return@withContext LaunchResult.Failure("Instance not found: $instanceId")
+                } ?: return@withContext LaunchResult.Failure("未找到实例：$instanceId")
 
                 val appEntry = withContext(Dispatchers.IO) {
                     RenjanaApplication.get().database.instanceAppDao()
@@ -108,7 +108,7 @@ class InstanceLauncher(private val context: Context) {
 
                 if (targetApkPath.isNullOrBlank()) {
                     RenjanaLog.e(TAG, "App $packageName has empty apkPath in instance $instanceId — cannot launch")
-                    return@withContext LaunchResult.Failure("App APK path not found. Try removing and re-adding the app.")
+                    return@withContext LaunchResult.Failure("未找到应用 APK 路径，请尝试移除后重新添加该应用。")
                 }
 
                 val launchData = InstanceLaunchData(
@@ -145,10 +145,10 @@ class InstanceLauncher(private val context: Context) {
                                 RenjanaLog.e(TAG, "Failed to update usage: ${e.message}")
                             }
                         }
-                        return@withContext LaunchResult.FallbackNoIsolation("Pine unavailable — running without isolation")
+                        return@withContext LaunchResult.FallbackNoIsolation("Pine 不可用 — 正在无隔离运行")
                     } else {
                         RenjanaLog.e(TAG, "All launch strategies failed for ${launchData.packageName}")
-                        return@withContext LaunchResult.Failure("All launch strategies failed for ${launchData.packageName}")
+                        return@withContext LaunchResult.Failure("${launchData.packageName} 的所有启动方式均失败")
                     }
                 }
 
@@ -167,7 +167,7 @@ class InstanceLauncher(private val context: Context) {
                 LaunchResult.Success
             } catch (e: Exception) {
                 RenjanaLog.e(TAG, "launchApp failed: ${e.message}")
-                LaunchResult.Failure(e.message ?: "Unknown error")
+                LaunchResult.Failure(e.message ?: "未知错误")
             }
         }
     }
