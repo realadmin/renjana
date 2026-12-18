@@ -6,7 +6,7 @@
 
 [![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Version](https://img.shields.io/badge/Release-v0.2.0--zh5-007ACC?style=for-the-badge&logo=github)](https://github.com/realadmin/renjana/releases)
+[![Version](https://img.shields.io/badge/Release-v0.2.0--zh6-007ACC?style=for-the-badge&logo=github)](https://github.com/realadmin/renjana/releases)
 [![License](https://img.shields.io/badge/License-Apache%202.0-success?style=for-the-badge)](LICENSE)
 
 <p align="center">
@@ -27,10 +27,10 @@
 
 到 [Releases](https://github.com/realadmin/renjana/releases) 下载最新双语版（默认跟随系统语言，设置里可切换）：
 
-- `renjana-0.2.0-zh5-arm64-v8a.apk`：64 位 ARM 设备（绝大多数手机）装这个。
-- `renjana-0.2.0-zh5-universal.apk`：不确定架构时装这个（含 arm64-v8a 与 armeabi-v7a）。
+- `renjana-0.2.0-zh6-arm64-v8a.apk`：64 位 ARM 设备（绝大多数手机）装这个。
+- `renjana-0.2.0-zh6-universal.apk`：不确定架构时装这个（含 arm64-v8a 与 armeabi-v7a）。
 
-要求 Android 10（API 29）以上。APK 使用 debug 证书签名：若手机已装其他签名的 Renjana，需先卸载再安装；各版为 debug 签名且证书可能不同，覆盖安装失败时请先卸载旧版（会清除容器数据）再安装。
+要求 Android 10（API 29）以上。自 zh6 起使用维护者正式发布密钥签名（证书 SHA-256 指纹 97:1C:D7:EF:02:07:19:2E:80:99:0F:90:A3:34:26:9F:A9:9E:AD:3C:E4:15:D6:1B:FE:AA:00:3B:73:BB:45:BD），后续版本可覆盖升级；从 zh5 及更早的 debug 签名版升级需先卸载。
 
 ## 🐛 本 Fork 修复的三个上游 bug
 
