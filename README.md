@@ -17,6 +17,9 @@
 
 ---
 
+> [!NOTE]
+> **English note for upstream:** This is a Simplified Chinese localization fork of [josskixg/renjana](https://github.com/josskixg/renjana) v0.2.0. The three guest-launch bug fixes (activity-alias resolution, `perform*` lifecycle, WebView `ApkInfo` crash) are submitted upstream separately in [PR #5](https://github.com/josskixg/renjana/pull/5) with the original English UI — that branch is the one to test/review. The APKs in this fork's releases have a Chinese UI; layout and icons are unchanged, so they can still be used to verify guest launching (e.g. AppShare) if needed.
+
 > [!IMPORTANT]
 > 本仓库是 [josskixg/renjana](https://github.com/josskixg/renjana) 的汉化 Fork，基于上游 v0.2.0（`14302a5`），遵循 Apache License 2.0。改动包括：界面完整简体中文汉化（约 475 处可见文字）、README 与教程汉化，以及三个客体启动 bug 的修复（见下）。原项目版权与许可证保持不变，改动说明见 [`NOTICE`](NOTICE)。
 
